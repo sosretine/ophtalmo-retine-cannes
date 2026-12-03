@@ -1,5 +1,5 @@
 :root{
- --navy:#0D2C4B; --ink:#25364A; --muted:#5B6B7E; --blue:#1A73B8; --blue-2:#2EA3F2;
+ --navy:#0F2A4D; --ink:#22344A; --muted:#5B6B7E; --blue:#0A6CC4; --blue-2:#2F8FE3; --red:#C8174B;
  --sky:#EAF5FD; --sky-2:#D4ECFB; --line:#DDE7F0; --bg:#FFFFFF; --alert-bg:#FFF4E5; --alert-line:#E8B970; --alert-ink:#5C3A00;
  --serif:'EB Garamond',Garamond,Georgia,serif; --head:'Inter',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
 }
@@ -236,3 +236,12 @@ nav.main a.lang{font-weight:700;font-size:13px;letter-spacing:.08em;border:1px s
   nav.main a.btn{margin-top:12px;text-align:center;border-bottom:2px solid var(--blue)}
   .topbar .wrap{padding-block:5px;font-size:13px}
 }
+/* Palette inspirée Institut Daviel : bleu franc + rouge urgence (déc. 2026) */
+.topbar{background:var(--navy)}
+.topbar .wrap{align-items:center}
+.urgence-top{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff!important;font-weight:700;border-radius:999px;padding:4px 14px;text-decoration:none}
+.urgence-top::before{content:"→"}
+.urgence-top:hover{background:#a51039}
+nav.main a.btn{background:var(--blue);border-color:var(--blue)}
+.page-head{background-color:var(--navy)}
+@media (max-width:860px){.topbar .wrap{justify-content:center;gap:4px 14px}.topbar .wrap>span:first-child{display:none}}
