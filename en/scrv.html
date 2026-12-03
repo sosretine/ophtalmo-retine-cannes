@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../style.css?v=20261203g">
+<link rel="stylesheet" href="../style.css?v=20261203h">
 </head>
 <body>
 <div class="topbar"><div class="wrap">
@@ -28,7 +28,8 @@
 </div></div>
 <header class="site"><div class="wrap">
 <a class="brand" href="./"><img src="../images/logo-oeil.jpg" alt="" width="76" height="48"><span><strong>SOS Rétine Sud</strong><span>Drs Portmann, El-Khoury and Amar</span></span></a>
-<nav class="main" aria-label="Main navigation">
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-main" onclick="var h=this.closest('header'),o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span aria-hidden="true"></span>Menu</button>
+<nav id="nav-main" class="main" aria-label="Main navigation">
 <a href="./">Home</a>
 <a href="team">Team</a>
 <a href="conditions">Pathologies</a>

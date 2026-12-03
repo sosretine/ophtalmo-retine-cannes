@@ -213,3 +213,26 @@ a.press:hover{box-shadow:0 12px 26px rgba(13,44,75,.12);color:var(--ink)}
 h1{font-size:54px;font-weight:500} h2{font-size:40px;font-weight:500} h3{font-size:24px;font-weight:600}
 @media (max-width:640px){ h1{font-size:38px} h2{font-size:30px} }
 nav.main a.lang{font-weight:700;font-size:13px;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:4px 10px;line-height:1.2}
+/* Menu mobile compact (déc. 2026) */
+.menu-toggle{display:none}
+@media (max-width:860px){
+  header.site .wrap{flex-wrap:wrap;gap:0 12px;padding-block:8px}
+  .brand{gap:10px}
+  .brand img{width:44px}
+  .brand strong{font-size:19px}
+  .brand span span{display:none}
+  .menu-toggle{display:inline-flex;align-items:center;gap:8px;margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 14px/1 var(--body,inherit);color:var(--navy);cursor:pointer}
+  .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:16px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s}
+  .menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0}
+  .menu-toggle span::before{top:-5px}.menu-toggle span::after{top:5px}
+  header.open .menu-toggle span{background:transparent}
+  header.open .menu-toggle span::before{top:0;transform:rotate(45deg)}
+  header.open .menu-toggle span::after{top:0;transform:rotate(-45deg)}
+  nav.main{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 10px;max-height:calc(100vh - 70px);overflow:auto}
+  header.open nav.main{display:flex}
+  nav.main a{padding:12px 2px;border-bottom:1px solid var(--line)}
+  nav.main a[aria-current="page"]{border-bottom-color:var(--blue-2);color:var(--blue-2)}
+  nav.main a.lang{align-self:flex-start;margin-top:12px;border:1px solid var(--line)}
+  nav.main a.btn{margin-top:12px;text-align:center;border-bottom:2px solid var(--blue)}
+  .topbar .wrap{padding-block:5px;font-size:13px}
+}
