@@ -75,6 +75,16 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .nav button{background:none;border:0;color:var(--sky);font-weight:600;min-height:44px;padding:6px 0;text-align:left}
 .nav button:last-child{text-align:right;margin-left:auto}
 footer{max-width:1240px;margin:18px auto 0;color:var(--mute);font-size:13px}
+.fond{max-width:1240px;margin:34px auto 0;border-top:1px solid var(--line);padding-top:26px}
+.fond h2{font-size:clamp(24px,3vw,36px);line-height:1.1;margin:0 0 8px}
+.fond .sub{margin-bottom:16px}
+.fofig{margin:0;background:radial-gradient(ellipse at 50% 50%,#132a50 0%,#071126 75%);border:1px solid var(--line);border-radius:18px;padding:clamp(8px,2vw,20px)}
+#fundus{display:block;width:100%;max-width:1000px;height:auto;margin:0 auto}
+#fundus text{fill:var(--ink);font-size:25px;font-weight:600;paint-order:stroke;stroke:#071126;stroke-width:5px;stroke-linejoin:round}
+#fundus text.or{fill:var(--gold);font-size:22px;font-weight:700}
+#fundus .ld{stroke:rgba(234,240,250,.6);stroke-width:1.5;fill:none}
+#fundus .dt{fill:var(--ink)}
+.fonote{color:var(--mute);font-size:14px;margin:12px 0 0;max-width:80ch}
 @media(max-width:600px){.hint{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.mk .r,.flow{animation:none}#main,#detail{transition:none}.swap{animation:none}}
 </style>
@@ -135,6 +145,91 @@ footer{max-width:1240px;margin:18px auto 0;color:var(--mute);font-size:13px}
 </div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
 </div>
+<section class="fond" aria-labelledby="fondT">
+<h2 id="fondT">Le fond d'œil vu de face</h2>
+<p class="sub">Ce que voit l'ophtalmologiste sur une photographie grand champ : du pôle postérieur jusqu'à l'ora serrata. Œil droit.</p>
+<figure class="fofig">
+<svg id="fundus" viewBox="-300 -50 1600 1110" role="img" aria-label="Fond d'œil droit vu de face, de la papille jusqu'à l'ora serrata">
+<defs>
+<radialGradient id="foR" cx="49%" cy="50%" r="50%"><stop offset="0" stop-color="#d96a3c"/><stop offset=".55" stop-color="#c0502f"/><stop offset="1" stop-color="#8f3424"/></radialGradient>
+<radialGradient id="foM"><stop offset="0" stop-color="#5e1e14" stop-opacity=".85"/><stop offset=".45" stop-color="#7a2a1a" stop-opacity=".5"/><stop offset="1" stop-color="#7a2a1a" stop-opacity="0"/></radialGradient>
+<radialGradient id="foD"><stop offset="0" stop-color="#fff6dc"/><stop offset=".4" stop-color="#f6d79a"/><stop offset="1" stop-color="#e9a86a"/></radialGradient>
+</defs>
+<circle cx="500" cy="500" r="492" fill="#2a1712"/>
+<circle cx="500" cy="500" r="484" fill="#6a4636"/>
+<g id="foRad"></g>
+<path id="foOra" fill="url(#foR)" stroke="#f0c48a" stroke-width="2"/>
+<circle cx="500" cy="500" r="448" fill="none" stroke="#ffffff" stroke-opacity=".13" stroke-width="52"/>
+<circle cx="500" cy="500" r="300" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="10 9"/>
+<path d="M70,500 H250 M750,500 H930" stroke="#f2d99c" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
+<path d="M70,509 H240 M760,509 H930" stroke="#e0473c" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>
+<g id="foVort"></g>
+<circle cx="482" cy="506" r="95" fill="url(#foM)"/>
+<g fill="none" stroke-linecap="round">
+<g stroke="#7d1626" stroke-width="10">
+<path d="M592,482 C566,404 478,370 382,380 S222,330 140,240"/>
+<path d="M592,512 C566,596 478,632 382,620 S222,670 140,760"/>
+<path d="M604,484 C642,420 722,350 828,246"/>
+<path d="M604,510 C642,580 722,650 828,756"/>
+</g>
+<g stroke="#7d1626" stroke-width="5.5">
+<path d="M470,374 C440,300 420,220 392,120"/><path d="M470,626 C440,700 420,780 392,880"/>
+<path d="M300,354 C250,300 230,230 230,160"/><path d="M300,646 C250,700 230,770 230,840"/>
+<path d="M612,494 C700,486 800,470 930,440"/><path d="M700,388 C700,300 680,200 650,90"/><path d="M700,612 C700,700 680,800 650,910"/>
+<path d="M430,382 Q462,430 452,468"/><path d="M430,622 Q462,574 452,540"/>
+</g>
+<g stroke="#e2493b" stroke-width="7">
+<path d="M594,484 C576,414 492,396 402,402 S244,362 164,286"/>
+<path d="M594,510 C576,588 492,606 402,600 S244,642 164,716"/>
+<path d="M606,488 C652,442 732,392 846,318"/>
+<path d="M606,506 C652,560 732,610 846,684"/>
+</g>
+<g stroke="#e2493b" stroke-width="4">
+<path d="M490,398 C462,320 448,240 430,150"/><path d="M490,604 C462,682 448,762 430,852"/>
+<path d="M612,500 C700,512 800,530 930,560"/>
+<path d="M445,404 Q480,445 470,472"/><path d="M445,600 Q480,560 470,536"/>
+<path d="M336,384 C290,340 278,280 286,200"/><path d="M336,618 C290,662 278,722 286,800"/>
+</g>
+</g>
+<circle cx="482" cy="506" r="5" fill="#fff" fill-opacity=".85"/>
+<circle cx="598" cy="496" r="27" fill="url(#foD)" stroke="#f2c07a" stroke-width="2"/>
+<circle cx="599" cy="496" r="9" fill="#fffaf0"/>
+<g id="foLab">
+<text x="-20" y="150" text-anchor="end">Veine vortiqueuse</text><path class="ld" d="M-14,144 L272,276"/><circle class="dt" cx="272" cy="276" r="4"/>
+<text x="-20" y="300" text-anchor="end">Arcade temporale sup.</text><path class="ld" d="M-14,294 L382,380"/><circle class="dt" cx="382" cy="380" r="4"/>
+<text x="-20" y="430" text-anchor="end">Nerf ciliaire long</text><path class="ld" d="M-14,436 L150,500"/><circle class="dt" cx="150" cy="500" r="4"/>
+<text x="-20" y="560" text-anchor="end">Fovéa</text><path class="ld" d="M-14,554 L476,508"/><circle class="dt" cx="476" cy="508" r="4"/>
+<text x="-20" y="640" text-anchor="end">Macula</text><path class="ld" d="M-14,634 L430,560"/><circle class="dt" cx="430" cy="560" r="4"/>
+<text x="-20" y="760" text-anchor="end">Arcade temporale inf.</text><path class="ld" d="M-14,754 L382,620"/><circle class="dt" cx="382" cy="620" r="4"/>
+<text x="-20" y="900" text-anchor="end">Ora serrata</text><path class="ld" d="M-14,894 L192,808"/><circle class="dt" cx="192" cy="808" r="4"/>
+<text x="1020" y="110">Base du vitré</text><path class="ld" d="M1014,104 L816,184"/><circle class="dt" cx="816" cy="184" r="4"/>
+<text x="1020" y="300">Équateur</text><path class="ld" d="M1014,294 L784,398"/><circle class="dt" cx="784" cy="398" r="4"/>
+<text x="1020" y="470">Papille</text><path class="ld" d="M1014,464 L622,490"/><circle class="dt" cx="622" cy="490" r="4"/>
+<text x="1020" y="640">Dents de l'ora</text><text x="1020" y="670">(côté nasal)</text><path class="ld" d="M1014,646 L938,560"/><circle class="dt" cx="938" cy="560" r="4"/>
+<text x="1020" y="900">Pars plana</text><path class="ld" d="M1014,894 L838,838"/><circle class="dt" cx="838" cy="838" r="4"/>
+<text class="or" x="500" y="-14" text-anchor="middle">SUPÉRIEUR</text>
+<text class="or" x="500" y="1048" text-anchor="middle">INFÉRIEUR</text>
+<text class="or" x="-290" y="-14">← TEMPORAL</text>
+<text class="or" x="1290" y="-14" text-anchor="end">NASAL →</text>
+<text class="or" x="-290" y="1048">ŒIL DROIT</text>
+</g>
+</svg>
+</figure>
+<p class="fonote">Projection schématique grand champ : la périphérie est très agrandie par rapport au pôle postérieur. Cercle pointillé : équateur, où émergent les veines vortiqueuses (une par quadrant). Bande claire : base du vitré, à cheval sur l'ora serrata. Les nerfs ciliaires longs, à 3 h et 9 h, servent de repère du méridien horizontal. Photographie et ophtalmoscopie directe donnent une image droite ; en ophtalmoscopie indirecte, l'image est inversée.</p>
+</section>
+<script>
+{
+const c=500;
+let d="";
+for(let i=0;i<=720;i++){const t=i/720*2*Math.PI,nas=Math.max(0,Math.cos(t));const amp=8+22*nas;const sp=Math.pow(Math.max(0,Math.cos(t*26)),6);const r=422+amp*sp;d+=(i?"L":"M")+(c+r*Math.cos(t)).toFixed(1)+","+(c+r*Math.sin(t)).toFixed(1)}
+document.getElementById("foOra").setAttribute("d",d+"Z");
+let v="";
+[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy],q)=>{const x=c+sx*215,y=c+sy*215;for(let k=0;k<7;k++){const a=k/7*2*Math.PI+q*.5,L=52+(k%3)*10,x0=x+L*Math.cos(a),y0=y+L*Math.sin(a),cx=x+L*.55*Math.cos(a+.5),cy=y+L*.55*Math.sin(a+.5);v+=`<path d="M${x0.toFixed(1)},${y0.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x},${y}" fill="none" stroke="#6e1a26" stroke-width="3.5" stroke-linecap="round"/>`}v+=`<ellipse cx="${x}" cy="${y}" rx="11" ry="7" fill="#4d1019" transform="rotate(${sx*sy*45} ${x} ${y})"/>`});
+document.getElementById("foVort").innerHTML=v;
+let g="";for(let i=0;i<72;i++){const t=i/72*2*Math.PI;g+=`<path d="M${(c+452*Math.cos(t)).toFixed(1)},${(c+452*Math.sin(t)).toFixed(1)} L${(c+480*Math.cos(t)).toFixed(1)},${(c+480*Math.sin(t)).toFixed(1)}" stroke="#8a6350" stroke-width="2"/>`}
+document.getElementById("foRad").innerHTML=g;
+}
+</script>
 <footer>Schéma pédagogique simplifié : il ne remplace pas une consultation. En cas d'éclairs, de mouches volantes nouvelles ou d'un voile dans le champ visuel, consultez en urgence.</footer>
 </div>
 <script>
