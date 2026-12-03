@@ -209,7 +209,3 @@ a.press:hover{box-shadow:0 12px 26px rgba(13,44,75,.12);color:var(--ink)}
 .news .date{font-family:var(--head);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .hero-docs .card>div:first-child{aspect-ratio:1/1!important}
 .hero-docs{margin-bottom:24px}
-.doc{grid-template-columns:1fr;max-width:880px;margin-inline:auto}
-.doc>.stack:first-child{justify-self:center;width:300px;max-width:100%}
-.doc>.stack:nth-child(2)>.stack:first-child{text-align:center}
-.doc>.stack:nth-child(2)>.tags{justify-content:center}
