@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schéma interactif de l'œil – SOS Rétine Sud, Cannes</title>
+<meta name="description" content="Schéma anatomique interactif de l'œil : segment antérieur, vitré, rétine, macula, papille, et les principales maladies qui les touchent.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://www.ophtalmo-retine-cannes.fr/anatomie-oeil">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+<style>
+:root{color-scheme:dark;--bg:#0a1730;--deep:#071126;--ink:#eaf0fa;--mute:#a9b8d0;--line:rgba(234,240,250,.14);--gold:#e3a94a;--sky:#8cc4ef;--tis:#0f2344}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,14px)}
+header{max-width:1240px;margin:0 auto 20px}
+.brand{font-size:14px;color:var(--gold);font-weight:700;margin:0 0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand a{color:var(--sky);text-decoration:none;font-weight:600}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0;max-width:62ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;max-width:1240px;margin:0 auto;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.embed body{background:var(--bg)}
+.embed .band{padding:16px}
+.embed header,.embed footer{display:none}
+.stage{position:relative;aspect-ratio:1000/640;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 56% 50%,#15305a 0%,#0c1c3a 55%,#071126 100%)}
+#main,#detail{position:absolute;inset:0;width:100%;height:100%}
+#main{transition:opacity .35s;display:block}
+#detail{opacity:0;transform:scale(.9);transition:opacity .45s,transform .45s;pointer-events:none;background:var(--tis)}
+#detail svg{width:100%;height:100%;display:block}
+.stage.zoomed #main{opacity:0;pointer-events:none}
+.stage.zoomed #detail{opacity:1;transform:none;pointer-events:auto}
+.swap{animation:fade .4s ease}
+@keyframes fade{from{opacity:.15}to{opacity:1}}
+.lbl{fill:var(--ink);font-size:var(--fs,14px);font-weight:600;paint-order:stroke;stroke:#0b1a33;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.lbl.dark{fill:#0b1a33;stroke:none}
+.lbl.gel{fill:#bfe3ff;font-weight:500;font-style:italic}
+.lbl.warn{fill:#ffb4a8}
+.lead{stroke:rgba(234,240,250,.55);stroke-width:1;fill:none;pointer-events:none}
+.dot{fill:var(--ink);pointer-events:none}
+.compact #main .lbl,.compact #main .lead,.compact #main .dot{display:none}
+.hit{fill:rgba(227,169,74,0);stroke:transparent;stroke-width:1.5;cursor:pointer;transition:fill .2s,stroke .2s;outline:none}
+.hit:hover,.hit:focus-visible,.hit.on{fill:rgba(227,169,74,.14);stroke:var(--gold);stroke-dasharray:5 4}
+.mk{pointer-events:none}
+.mk .c{fill:var(--gold)}
+.mk .r{fill:none;stroke:var(--gold);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.flow{stroke-dasharray:7 6;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);background:rgba(7,17,38,.7);padding:4px 10px;border-radius:99px;pointer-events:none;transition:opacity .3s}
+.zoomed .hint{opacity:0}
+.panel{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,26px)}
+.panel h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.panel h3{font-size:17px;margin:0 0 6px;color:var(--gold)}
+.panel p{margin:0 0 14px;color:#d3ddec}
+.zl{display:grid;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.zb{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;text-align:left;background:rgba(234,240,250,.04);border:1px solid var(--line);border-radius:12px;transition:background .2s,border-color .2s}
+.zb:hover{background:rgba(227,169,74,.1);border-color:rgba(227,169,74,.5)}
+.zb i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(227,169,74,.18)}
+.zb b{display:block;font-weight:700}
+.zb small{display:block;color:var(--mute);font-size:13px}
+.back{background:none;border:0;color:var(--sky);padding:8px 0;min-height:44px;font-weight:700;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:15px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0b1a33}
+.st{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin-bottom:18px}
+.st p{margin:0}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.nav button{background:none;border:0;color:var(--sky);font-weight:600;min-height:44px;padding:6px 0;text-align:left}
+.nav button:last-child{text-align:right;margin-left:auto}
+footer{max-width:1240px;margin:18px auto 0;color:var(--mute);font-size:13px}
+@media(max-width:600px){.hint{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.mk .r,.flow{animation:none}#main,#detail{transition:none}.swap{animation:none}}
+</style>
+</head>
+<body>
+<div class="band">
+<header>
+<p class="brand"><span>SOS Rétine Sud · Cannes</span><a href="anatomie-oeil">← Retour au site</a></p>
+<h1>Anatomie de l'œil</h1>
+<p class="sub">Touchez une zone du schéma pour zoomer et découvrir les maladies qui la concernent.</p>
+</header>
+<div class="wrap">
+<div class="stage" id="stage">
+<svg id="main" viewBox="0 0 1000 640" role="img" aria-label="Coupe anatomique de l'œil">
+<defs>
+<radialGradient id="mVit" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#a9d3f5" stop-opacity=".16"/><stop offset="1" stop-color="#a9d3f5" stop-opacity=".05"/></radialGradient>
+<linearGradient id="mLens" x1="0" x2="1"><stop offset="0" stop-color="#eef7ff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc3e6" stop-opacity=".75"/></linearGradient>
+<linearGradient id="mIris" x1="0" x2="1"><stop offset="0" stop-color="#8a5c36"/><stop offset="1" stop-color="#4a2f1c"/></linearGradient>
+<linearGradient id="mNerve" x1="0" x2="1"><stop offset="0" stop-color="#f3dcae"/><stop offset="1" stop-color="#d9b77c"/></linearGradient>
+</defs>
+<path d="M742,346 C800,348 870,352 975,358 L975,420 C870,414 800,406 742,402 Z" fill="url(#mNerve)"/>
+<path d="M776,343 C850,345 900,349 975,353 M776,407 C850,412 900,418 975,425" stroke="#f3efe8" stroke-width="5" fill="none"/>
+<circle cx="540" cy="320" r="214" fill="url(#mVit)"/>
+<path d="M356.5,191.5 A224,224 0 1 1 356.5,448.5" fill="none" stroke="#8e2b2b" stroke-width="8"/>
+<path d="M362.2,195.5 A217,217 0 1 1 362.2,444.5" fill="none" stroke="#e98a6e" stroke-width="5"/>
+<path d="M328.6,215 A236,236 0 1 1 328.6,425" fill="none" stroke="#f3efe8" stroke-width="16"/>
+<path d="M744,352 L792,349 L792,407 L744,400 Z" fill="url(#mNerve)"/>
+<path d="M745,364 Q760,376 745,390" fill="#1a3358"/>
+<ellipse cx="755" cy="318" rx="4.5" ry="13" fill="#e3a94a"/>
+<path d="M365.6,206.7 A208,208 0 0 1 429.8,143.6 M365.6,433.3 A208,208 0 0 0 429.8,496.4" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="14" stroke-linecap="round"/>
+<path d="M438.5,144.2 A203,203 0 1 1 438.5,495.8" fill="none" stroke="#bfe3ff" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="3 6"/>
+<path d="M328.6,215 Q256,320 328.6,425 L346,418 L346,222 Z" fill="#8cc4ef" fill-opacity=".14"/>
+<path d="M338,206 Q360,194 384,200 L370,234 Q350,238 340,228 Z M338,434 Q360,446 384,440 L370,406 Q350,402 340,412 Z" fill="#a33a3a"/>
+<path d="M356,233 L368,247 M364,233 L374,244 M372,231 L382,247 M356,407 L368,393 M364,407 L374,396 M372,409 L382,393" stroke="#d8e8f5" stroke-opacity=".6" stroke-width="1"/>
+<ellipse cx="376" cy="320" rx="32" ry="76" fill="url(#mLens)" stroke="#e6f2ff" stroke-width="1.5"/>
+<path d="M334,220 L350,226 L352,284 L342,284 Z M334,420 L350,414 L352,356 L342,356 Z" fill="url(#mIris)"/>
+<path d="M328.6,215 Q256,320 328.6,425" fill="none" stroke="#bfe3ff" stroke-width="7" stroke-linecap="round"/>
+<g id="mLabels">
+<text class="lbl" x="205" y="214" text-anchor="end">Iris</text><path class="lead" d="M212,210 L343,240"/><circle class="dot" cx="343" cy="240" r="2.6"/>
+<text class="lbl" x="205" y="290" text-anchor="end">Chambre antérieure</text><path class="lead" d="M212,286 L315,296"/><circle class="dot" cx="315" cy="296" r="2.6"/>
+<text class="lbl" x="205" y="346" text-anchor="end">Cristallin</text><path class="lead" d="M212,342 L368,336"/><circle class="dot" cx="368" cy="336" r="2.6"/>
+<text class="lbl" x="205" y="444" text-anchor="end">Cornée</text><path class="lead" d="M212,440 L309,392"/><circle class="dot" cx="309" cy="392" r="2.6"/>
+<text class="lbl" x="262" y="160" text-anchor="end">Corps ciliaire</text><path class="lead" d="M268,158 L350,208"/><circle class="dot" cx="350" cy="208" r="2.6"/>
+<text class="lbl" x="360" y="62" text-anchor="middle">Base du vitré</text><path class="lead" d="M366,70 L381,186"/><circle class="dot" cx="381" cy="186" r="2.6"/>
+<text class="lbl" x="812" y="116">Sclère</text><path class="lead" d="M808,112 L692,139"/><circle class="dot" cx="692" cy="139" r="2.6"/>
+<text class="lbl" x="812" y="156">Choroïde</text><path class="lead" d="M808,152 L706,170"/><circle class="dot" cx="706" cy="170" r="2.6"/>
+<text class="lbl" x="812" y="196">Rétine</text><path class="lead" d="M808,192 L720,199"/><circle class="dot" cx="720" cy="199" r="2.6"/>
+<text class="lbl" x="812" y="304">Macula</text><path class="lead" d="M808,300 L760,316"/><circle class="dot" cx="760" cy="316" r="2.6"/>
+<text class="lbl" x="806" y="490">Papille</text><path class="lead" d="M810,478 L750,386"/><circle class="dot" cx="750" cy="386" r="2.6"/>
+<text class="lbl" x="905" y="338" text-anchor="middle">Nerf optique</text>
+<text class="lbl gel" x="470" y="326" text-anchor="middle">Vitré antérieur</text>
+<text class="lbl gel" x="640" y="254" text-anchor="middle">Vitré postérieur</text>
+</g>
+<g id="mHits"></g>
+</svg>
+<div id="detail"></div>
+<div class="hint">Touchez un point doré pour zoomer</div>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+<footer>Schéma pédagogique simplifié : il ne remplace pas une consultation. En cas d'éclairs, de mouches volantes nouvelles ou d'un voile dans le champ visuel, consultez en urgence.</footer>
+</div>
+<script>
+{
+const E=Math.exp;
+const f1=n=>(+n).toFixed(1);
+const pts=a=>a.map(p=>f1(p[0])+","+f1(p[1])).join(" ");
+const rng=(a,b,s)=>{const r=[];for(let x=a;x<=b+1e-6;x+=s)r.push(x);return r};
+const band=(X,t,b,fill,ex="")=>`<polygon points="${pts(X.map(x=>[x,t(x)]).concat(X.slice().reverse().map(x=>[x,b(x)])))}" fill="${fill}" ${ex}/>`;
+const pl=(X,f,ex)=>`<polyline points="${pts(X.map(x=>[x,f(x)]))}" fill="none" ${ex}/>`;
+const T=(x,y,t,a="middle",c="")=>`<text class="lbl ${c}" x="${f1(x)}" y="${f1(y)}" text-anchor="${a}">${t}</text>`;
+const L=(x1,y1,x2,y2)=>`<path class="lead" d="M${f1(x1)},${f1(y1)} L${f1(x2)},${f1(y2)}"/><circle class="dot" cx="${f1(x2)}" cy="${f1(y2)}" r="2.6"/>`;
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+let FS=14;
+function col(items,x0,lo,hi){
+  const g=FS*1.45;items.sort((a,b)=>a.ay-b.ay);
+  const y=items.map(i=>i.ay);
+  for(let i=0;i<y.length;i++)y[i]=Math.max(y[i],lo,i?y[i-1]+g:lo);
+  for(let i=y.length-1;i>=0;i--)y[i]=Math.min(y[i],i<y.length-1?y[i+1]-g:hi);
+  return items.map((it,i)=>`<path class="lead" d="M545,${f1(it.ay)} L556,${f1(it.ay)} L${x0-6},${f1(y[i])}"/><circle class="dot" cx="545" cy="${f1(it.ay)}" r="2.6"/>`+T(x0,y[i]+FS*.35,it.t,"start")).join("");
+}
+const BG=`<rect x="-20" y="-20" width="820" height="440" fill="#0f2344"/>`;
+
+/* ---------- Segment antérieur ---------- */
+function dAnt(s){
+  const cl=s==="fermeture-angle",cat=s==="cataracte";
+  const iris=cl?"M170,56 Q158,122 222,150 L231,147 Q176,112 184,52 Z M170,344 Q158,278 222,250 L231,253 Q176,288 184,348 Z"
+               :"M172,56 Q200,100 222,150 L231,147 Q212,98 186,53 Z M172,344 Q200,300 222,250 L231,253 Q212,302 186,347 Z";
+  let o=BG+`<defs><linearGradient id="d1i" x1="0" x2="1"><stop offset="0" stop-color="#8a5c36"/><stop offset="1" stop-color="#4a2f1c"/></linearGradient>
+  <radialGradient id="d1l"><stop offset="0" stop-color="#f4faff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc3e6" stop-opacity=".7"/></radialGradient>
+  <marker id="d1a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8cc4ef"/></marker></defs>`;
+  o+=`<rect x="300" y="30" width="340" height="340" fill="#a9d3f5" fill-opacity=".05"/>`;
+  o+=`<path d="M150,40 Q20,200 150,360 L235,330 L235,70 Z" fill="#8cc4ef" fill-opacity=".14"/>`;
+  o+=`<path d="M150,40 C230,18 380,14 640,20 M150,360 C230,382 380,386 640,380" fill="none" stroke="#f3efe8" stroke-width="22"/>`;
+  o+=`<ellipse cx="176" cy="33" rx="7" ry="4" fill="#3f6fa8"/><ellipse cx="176" cy="367" rx="7" ry="4" fill="#3f6fa8"/>`;
+  o+=`<path d="M160,46 l14,10 M164,42 l14,10 M168,39 l12,9 M160,354 l14,-10 M164,358 l14,-10 M168,361 l12,-9" stroke="#d7b98f" stroke-width="1.5"/>`;
+  o+=`<path d="M196,36 C236,30 276,34 300,46 C292,66 270,76 248,74 C224,72 206,58 196,36 Z M196,364 C236,370 276,366 300,354 C292,334 270,324 248,326 C224,328 206,342 196,364 Z" fill="#a33a3a"/>`;
+  o+=`<path d="M252,72 L270,84 M266,72 L285,77 M280,66 L300,84 M252,328 L270,316 M266,328 L285,323 M280,334 L300,316" stroke="#d8e8f5" stroke-opacity=".7" stroke-width="1"/>`;
+  o+=`<ellipse cx="285" cy="200" rx="62" ry="125" fill="${cat?"#d8c08a":"url(#d1l)"}" stroke="#e6f2ff" stroke-width="2"/>`;
+  o+=`<ellipse cx="285" cy="200" rx="34" ry="72" fill="${cat?"#a8742a":"#fff"}" fill-opacity="${cat?.9:.1}"/>`;
+  if(cat)o+=`<path d="M285,80 L285,128 M232,140 L258,160 M338,140 L312,160 M232,260 L258,240 M338,260 L312,240 M285,320 L285,272" stroke="#b08a4a" stroke-width="3" stroke-linecap="round"/>`;
+  o+=`<path d="${iris}" fill="url(#d1i)"/>`;
+  o+=`<path d="M150,40 Q20,200 150,360" fill="none" stroke="#bfe3ff" stroke-width="12" stroke-linecap="round"/>`;
+  if(cl)o+=`<path d="M248,96 C238,122 232,138 228,148" fill="none" stroke="#8cc4ef" stroke-width="2.5" marker-end="url(#d1a)"/><path d="M163,48 l14,14 M177,48 l-14,14" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>`;
+  else o+=`<path class="flow" d="M248,96 C236,128 230,150 226,176 C200,196 150,170 168,72" fill="none" stroke="#8cc4ef" stroke-width="2.5" marker-end="url(#d1a)"/>`;
+  o+=T(14,22,cl?"Angle fermé":"Angle iridocornéen","start",cl?"warn":"")+L(cl?100:120,28,166,50);
+  o+=T(14,112,"Cornée","start")+L(70,108,94,140);
+  o+=T(150,188,"Chambre")+T(150,188+FS*1.15,"antérieure");
+  o+=T(168,300,"Iris","end")+L(172,296,200,300);
+  o+=T(285,205,"Cristallin");
+  o+=T(360,92,"Corps ciliaire","start")+L(356,86,272,62);
+  o+=T(360,128,"Zonule","start")+L(356,124,292,80);
+  o+=T(520,62,"Sclère")+T(500,210,"Vitré","middle","gel");
+  if(!cl)o+=T(14,250,"Humeur","start","gel")+T(14,250+FS*1.15,"aqueuse","start","gel");
+  return {W:625,svg:o};
+}
+
+/* ---------- Base du vitré ---------- */
+function dBase(s){
+  const ind=s==="indentation",tear=s==="dechirure"||s==="decollement-retine",det=s==="decollement-retine";
+  const w=x=>72-28*(1-((x-310)/320)**2)+(ind?26*E(-(((x-330)/50)**2)):0);
+  const d=x=>det?64*ss(300,390,x):0;
+  const X=rng(-10,635,5);
+  let o=BG;
+  o+=band(rng(105,255,5),x=>w(x)+38,x=>w(x)+82,"#dcebfa","fill-opacity='.07'");
+  for(let i=0;i<10;i++){const xi=110+i*15,y0=w(xi)+(xi<170?38:44);o+=`<path d="M${xi},${f1(y0)} C${xi+40},${f1(y0+110)} ${xi+120+i*10},${f1(250+i*6)} ${xi+170+i*18},392" fill="none" stroke="#dcebfa" stroke-opacity=".3" stroke-width="1.2"/>`}
+  o+=band(X,x=>w(x)-18,x=>w(x)+18,"#f3efe8");
+  o+=band(X,x=>w(x)+18,x=>w(x)+30,"#8e2b2b");
+  o+=band(rng(-10,172,5),x=>w(x)+30,x=>w(x)+37,"#4a2236");
+  o+=pl(rng(170,635,5),x=>w(x)+30.5,`stroke="#d9733f" stroke-width="2"`);
+  if(det)o+=band(rng(300,635,5),x=>w(x)+31,x=>w(x)+31+d(x),"rgba(232,212,140,.5)");
+  const segs=tear?[rng(170,300,5),rng(338,635,5)]:[rng(170,635,5)];
+  segs.forEach(S=>o+=band(S,x=>w(x)+31+d(x),x=>w(x)+43+d(x),"#e98a6e"));
+  const tip=[330,w(300)+96];
+  if(tear){
+    o+=`<path d="M300,${f1(w(300)+37)} Q318,${f1(w(300)+70)} ${tip[0]},${f1(tip[1])}" fill="none" stroke="#e98a6e" stroke-width="12" stroke-linecap="round"/>`;
+    o+=`<path d="M255,${f1(w(255)+46)} Q300,${f1(w(300)+80)} ${tip[0]},${f1(tip[1]+4)} C380,205 480,232 640,242" fill="none" stroke="#bfe3ff" stroke-opacity=".7" stroke-width="1.6"/>`;
+    o+=T(300,18,"Déchirure")+L(300,24,319,w(319)+31);
+  }else o+=pl(rng(255,635,5),x=>w(x)+46,`stroke="#bfe3ff" stroke-opacity=".45" stroke-width="1.5"`);
+  if(ind){
+    const yb=w(330)-18-11;
+    o+=`<ellipse cx="330" cy="${f1(yb)}" rx="52" ry="11" fill="#a8d8e8" stroke="#e6f6fb" stroke-width="1.5"/><path d="M286,${f1(yb-14)} l0,22 M374,${f1(yb-14)} l0,22" stroke="#2b4f7a" stroke-width="2.5"/>`;
+    [312,330,348].forEach(x=>o+=`<circle cx="${x}" cy="${f1(w(x)+31)}" r="4.5" fill="#3a1d24" stroke="#d9733f" stroke-width="1.5"/>`);
+    o+=T(215,18,"Élément d'indentation")+L(250,24,292,yb-8);
+    o+=T(360,w(330)+120,"Cicatrice de cryothérapie","start")+L(380,w(330)+106,348,w(348)+38);
+  }
+  o+=T(14,24,"Pars plana","start")+L(50,30,60,w(60)+34);
+  o+=T(400,18,"Sclère")+L(400,24,400,w(400)-10);
+  o+=T(490,18,"Choroïde")+L(490,24,490,w(490)+24);
+  o+=T(580,18,"Rétine")+L(580,24,580,w(580)+37+d(580));
+  o+=T(14,190,"Ora serrata","start")+L(14+FS*5.4,186,170,w(170)+38);
+  o+=T(14,236,"Base du vitré","start")+L(14+FS*6.3,232,140,w(140)+66);
+  if(det)o+=T(505,w(505)+68,"Liquide sous-rétinien");
+  o+=T(520,350,"Vitré","middle","gel");
+  return {W:625,svg:o};
+}
+
+/* ---------- Vitré ---------- */
+function dVit(s){
+  const pvd=s==="dpv",hem=s==="hemorragie-vitre";
+  let o=BG+`<defs><radialGradient id="d3v"><stop offset="0" stop-color="#a9d3f5" stop-opacity=".18"/><stop offset="1" stop-color="#a9d3f5" stop-opacity=".06"/></radialGradient>
+  <linearGradient id="d3n" x1="0" x2="1"><stop offset="0" stop-color="#f3dcae"/><stop offset="1" stop-color="#d9b77c"/></linearGradient>
+  <filter id="d3b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>`;
+  o+=`<path d="M480,214 C530,216 580,220 640,222 L640,262 C580,260 530,256 480,254 Z" fill="url(#d3n)"/>`;
+  o+=`<circle cx="320" cy="200" r="156" fill="url(#d3v)"/>`;
+  if(!pvd&&!hem)[[96,0],[300,1]].forEach(([y,k])=>{for(let i=0;i<4;i++){const yy=k?y-i*8:y+i*8;o+=`<path d="M235,${yy} C320,${k?yy-30:yy+30} 400,${k?yy-50:yy+50} 455,${k?yy-80:yy+80}" fill="none" stroke="#dcebfa" stroke-opacity=".14" stroke-width="1.2"/>`}});
+  o+=`<path d="M195.1,95.2 A163,163 0 1 1 195.1,304.8" fill="none" stroke="#8e2b2b" stroke-width="5"/>`;
+  o+=`<path d="M199,98.4 A158,158 0 1 1 199,301.6" fill="none" stroke="#e98a6e" stroke-width="4"/>`;
+  o+=`<path d="M167.4,125 A170,170 0 1 1 167.4,275" fill="none" stroke="#f3efe8" stroke-width="9"/>`;
+  o+=`<path d="M474,217 L500,215 L500,256 L474,253 Z" fill="url(#d3n)"/><ellipse cx="478" cy="199" rx="3" ry="9" fill="#e3a94a"/>`;
+  o+=`<path d="M194,115 A152,152 0 0 1 235,74 M194,285 A152,152 0 0 0 235,326" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="12" stroke-linecap="round"/>`;
+  o+=`<path d="M174,122 Q190,112 206,118 L198,140 Q186,142 178,136 Z M174,278 Q190,288 206,282 L198,260 Q186,258 178,264 Z" fill="#a33a3a"/>`;
+  o+=`<ellipse cx="196" cy="200" rx="22" ry="55" fill="#dcecfa" fill-opacity=".85" stroke="#e6f2ff"/>`;
+  o+=`<path d="M171,130 L182,133 L184,170 L177,170 Z M171,270 L182,267 L184,230 L177,230 Z" fill="#6b4529"/>`;
+  o+=`<path d="M167.4,125 Q105,200 167.4,275" fill="none" stroke="#bfe3ff" stroke-width="5" stroke-linecap="round"/>`;
+  if(hem)[[380,262,40],[330,282,32],[420,232,30],[300,240,24],[400,305,26],[350,220,20]].forEach(([x,y,r])=>o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#b3261e" fill-opacity=".6" filter="url(#d3b)"/>`);
+  if(pvd){
+    o+=`<path d="M235,76 C380,60 440,130 430,200 C440,270 380,340 235,324" fill="none" stroke="#bfe3ff" stroke-width="2"/>`;
+    o+=`<ellipse cx="432" cy="212" rx="5" ry="12" fill="none" stroke="#f3efe8" stroke-width="2.5"/>`;
+    o+=`<path d="M380,150 q8,-10 16,0 t16,0 M350,250 q6,8 12,0 t12,0 M400,280 q6,-8 12,0" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>`;
+    o+=T(340,112,"Anneau de Weiss")+L(372,118,428,204);
+    o+=T(440,34,"Hyaloïde décollée","start")+L(470,40,402,92);
+  }else{
+    o+=`<path d="M225.8,79.4 A153,153 0 1 1 225.8,320.6" fill="none" stroke="#bfe3ff" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="3 5"/>`;
+    o+=T(440,34,"Hyaloïde postérieure","start")+L(470,40,397,68);
+  }
+  if(hem)o+=T(360,165,"Sang dans le vitré","middle","warn");
+  o+=T(285,204,"Vitré antérieur","middle","gel")+T(345,292,"Vitré postérieur","middle","gel");
+  o+=T(20,46,"Base du vitré","start")+L(20+FS*6.3,44,212,94);
+  o+=T(196,352,"Cristallin")+L(196,338,196,258);
+  o+=T(505,176,"Macula","start")+L(503,172,480,196);
+  o+=T(560,212,"Nerf optique");
+  o+=T(470,376,"Rétine","start")+L(468,370,411,330);
+  return {W:625,svg:o};
+}
+
+/* ---------- Macula ---------- */
+function dMac(s){
+  const W=560,cx=280,X=rng(0,W,4),hole=s==="trou-maculaire",mer=s==="membrane-epiretinienne",vmt=s==="traction-vitreomaculaire";
+  const g=x=>E(-(((x-cx)/52)**2));
+  const B=X.map(x=>{
+    const f=hole?1:mer?Math.max(1-.96*g(x),.85):vmt?1-.45*g(x):1-.96*g(x);
+    const k=hole?1+.45*E(-(((Math.abs(x-cx)-46)/26)**2)):mer?1.28:1;
+    const l=vmt?-52*E(-(((x-cx)/40)**2)):0;
+    const w=mer?2.6*Math.sin((x-cx)/12)*E(-(((x-cx)/150)**2)):0;
+    const prb=300+l*.35,pr=272+l*.7,onl=pr-(34+(hole?0:18*g(x)))*k;
+    const opl=onl-7*f*k+w*.4,inl=opl-22*f*k+w*.6,ipl=inl-18*f*k+w*.8,gcl=ipl-16*f*k+w,ilm=gcl-(10+(x>cx?7*(x-cx)/280:0))*f*k+w;
+    return {x,rpe:300,prb,pr,onl,opl,inl,ipl,gcl,ilm}});
+  const bb=(t,b,fill,ex="")=>`<polygon points="${pts(B.map(q=>[q.x,q[t]]).concat(B.slice().reverse().map(q=>[q.x,q[b]])))}" fill="${fill}" ${ex}/>`;
+  const at=x=>B[Math.round(x/4)];
+  let o=BG+`<defs><pattern id="d4p" width="4" height="10" patternUnits="userSpaceOnUse"><path d="M2,0 V10" stroke="#c9963f" stroke-width="1"/></pattern></defs>`;
+  o+=`<rect x="0" y="312" width="${W}" height="62" fill="#6e1f2a"/>`;
+  for(let i=0;i<12;i++)o+=`<ellipse cx="${24+i*46}" cy="${340+(i%2)*14}" rx="13" ry="8" fill="#9b2c32"/>`;
+  o+=`<rect x="0" y="300" width="${W}" height="12" fill="#d9733f"/>`;
+  if(vmt)o+=bb("prb","rpe","rgba(232,212,140,.6)");
+  o+=bb("pr","prb","#f3cf86")+bb("pr","prb","url(#d4p)","opacity='.55'");
+  o+=bb("onl","pr","#6d3a52")+bb("opl","onl","#e8c3a8")+bb("inl","opl","#9b5a66")+bb("ipl","inl","#e2b9a3")+bb("gcl","ipl","#c98a7a")+bb("ilm","gcl","#f2e3d0");
+  if(hole){
+    o+=`<path d="M${cx-24},301 C${cx-28},240 ${cx-40},180 ${cx-52},100 L${cx-52},60 L${cx+52},60 L${cx+52},100 C${cx+40},180 ${cx+28},240 ${cx+24},301 Z" fill="#0f2344"/>`;
+    [[-46,205,7,11],[46,205,7,11],[-66,224,5,8],[66,224,5,8]].forEach(([dx,y,rx,ry])=>o+=`<ellipse cx="${cx+dx}" cy="${y}" rx="${rx}" ry="${ry}" fill="#0f2344" fill-opacity=".9"/>`);
+    o+=`<ellipse cx="${cx}" cy="52" rx="20" ry="7" fill="#c98a7a"/>`;
+    o+=T(cx+28,40,"Opercule","start")+T(cx,394,"Trou de pleine épaisseur")+L(cx,380,cx,304);
+  }
+  if(mer){o+=pl(rng(110,450,3),x=>at(x).ilm-3+1.6*Math.sin(x/3.2),`stroke="#fff7e0" stroke-width="3"`);o+=T(60,60,"Membrane épirétinienne","start")+L(140,68,150,at(150).ilm-4)}
+  if(vmt){const y=at(cx).ilm;o+=`<path d="M0,70 Q170,80 ${cx-12},${f1(y+2)} M${W},70 Q390,80 ${cx+12},${f1(y+2)}" fill="none" stroke="#bfe3ff" stroke-width="2"/>`;o+=T(20,52,"Hyaloïde postérieure","start")+T(cx,394,"Traction sur la fovéa")+L(cx,380,cx,304)}
+  if(!hole&&!mer&&!vmt)o+=T(cx,40,"Fovéa")+L(cx,48,cx,at(cx).ilm-4);
+  o+=T(470,46,"Vitré","middle","gel");
+  const q=at(548);
+  o+=col([{t:"Fibres optiques",ay:(q.ilm+q.gcl)/2},{t:"Ganglionnaires",ay:(q.gcl+q.ipl)/2},{t:"Nucléaire interne",ay:(q.inl+q.opl)/2},{t:"Nucléaire externe",ay:(q.onl+q.pr)/2},{t:"Photorécepteurs",ay:(q.pr+q.prb)/2},{t:"Épithélium pigm.",ay:306},{t:"Choroïde",ay:340}],572,30,388);
+  return {W:760,svg:o};
+}
+
+/* ---------- Papille ---------- */
+function dPap(s){
+  const gl=s==="glaucome",cx=300,cupH=gl?64:28,dep=gl?96:26,base=gl?150:128,rimH=gl?3:12;
+  const surf=x=>{const dx=Math.abs(x-cx);return base-rimH*E(-(((dx-78)/28)**2))+dep*E(-((dx/cupH)**4))};
+  const lam=gl?252:226,bow=gl?18:4;
+  let o=BG+`<defs><radialGradient id="d5f"><stop offset="0" stop-color="#e2814a"/><stop offset="1" stop-color="#9e3c22"/></radialGradient></defs>`;
+  o+=band(rng(0,240,4),surf,()=>200,"#e9a07f")+band(rng(360,640,4),surf,()=>200,"#e9a07f");
+  const N=rng(240,360,4).map(x=>[x,surf(x)]).concat([[360,262],[388,300],[388,400],[212,400],[212,300],[240,262]]);
+  o+=`<polygon points="${pts(N)}" fill="#f1dcae"/>`;
+  const n=gl?3:6;
+  for(let i=0;i<n;i++){const y0=base+5+i*(gl?9:8);o+=`<path d="M0,${y0} C150,${y0} 222,${f1(surf(222)+12+i*7)} ${244+i*5},305 M640,${y0} C450,${y0} 378,${f1(surf(378)+12+i*7)} ${356-i*5},305" fill="none" stroke="#fffaf0" stroke-opacity=".5" stroke-width="1.4"/>`}
+  o+=`<path d="M0,201 H240 M360,201 H640" stroke="#d9733f" stroke-width="3"/>`;
+  o+=`<rect x="0" y="202" width="240" height="20" fill="#8e2b2b"/><rect x="360" y="202" width="280" height="20" fill="#8e2b2b"/>`;
+  o+=`<polygon points="0,222 240,222 240,262 212,300 0,300" fill="#f3efe8"/><polygon points="640,222 360,222 360,262 388,300 640,300" fill="#f3efe8"/>`;
+  o+=`<path d="M205,300 V400 M395,300 V400" stroke="#f3efe8" stroke-width="7"/>`;
+  for(let k=0;k<3;k++){const y=lam+k*11;o+=`<path d="M240,${y} Q300,${y+bow*2} 360,${y}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-dasharray="5 3"/>`}
+  const cf=surf(cx);
+  o+=`<path d="M295,${f1(cf+2)} V400" stroke="#d6453b" stroke-width="5"/><path d="M306,${f1(cf+2)} V400" stroke="#4a6fb5" stroke-width="6"/>`;
+  const r=19,cdr=gl?.8:.3;
+  o+=`<circle cx="545" cy="72" r="52" fill="url(#d5f)"/><circle cx="545" cy="72" r="${r}" fill="#f3d18f"/><circle cx="545" cy="72" r="${f1(r*cdr)}" fill="#fff4d8"/>`;
+  o+=`<path d="M545,53 C540,40 528,30 510,26 M545,53 C552,38 566,30 582,28 M545,91 C540,104 528,112 510,116 M545,91 C552,106 566,114 582,116" fill="none" stroke="#a3201c" stroke-width="2.2"/>`;
+  o+=T(545,144,"Fond d'œil")+T(545,144+FS*1.25,gl?"C/D ≈ 0,8":"C/D ≈ 0,3");
+  o+=T(300,60,"Excavation")+L(300,68,300,cf-4);
+  o+=T(140,60,"Anneau neurorétinien")+L(170,68,236,surf(236)+8);
+  if(gl)o+=T(110,112,"Fibres amincies","middle","warn");
+  o+=T(70,(surf(70)+200)/2+5,"Rétine");
+  o+=T(110,268,"Sclère","middle","dark");
+  o+=T(505,272,"Lame criblée","middle","dark")+L(455,266,352,lam+11+bow);
+  o+=T(300,375,"Nerf optique","middle","dark");
+  return {W:625,svg:o};
+}
+
+/* ---------- Paroi ---------- */
+function dPar(s){
+  const W=560,X=rng(0,W,4),dru=s==="drusen",wet=s==="dmla-humide";
+  const bp=x=>dru?[[130,20,22],[230,30,28],[318,16,18],[420,26,24],[500,12,14]].reduce((a,[c,h,w])=>a+h*E(-(((x-c)/w)**2)),0):0;
+  const lf=x=>wet?44*E(-(((x-320)/75)**2)):0;
+  const B=X.map(x=>{const b=bp(x),l=lf(x),rp=246-b;return {x,ilm:108-l,gcl:122-l,inl:142-l,onl:168-l,pr:206-l,prb:rp-l,rpe:rp,rpeb:258-b,bru:258}});
+  const bb=(t,b,fill,ex="")=>`<polygon points="${pts(B.map(q=>[q.x,q[t]]).concat(B.slice().reverse().map(q=>[q.x,q[b]])))}" fill="${fill}" ${ex}/>`;
+  let o=BG+`<defs><pattern id="d6p" width="4" height="10" patternUnits="userSpaceOnUse"><path d="M2,0 V10" stroke="#c9963f" stroke-width="1"/></pattern></defs>`;
+  o+=`<rect x="0" y="330" width="${W}" height="70" fill="#f3efe8"/>`;
+  for(let i=0;i<6;i++)o+=`<path d="M0,${342+i*10} C140,${336+i*10} 300,${348+i*10} ${W},${340+i*10}" fill="none" stroke="#d8cfc0" stroke-width="1.2"/>`;
+  o+=`<rect x="0" y="260" width="${W}" height="70" fill="#7a2230"/>`;
+  for(let i=0;i<10;i++)o+=`<circle cx="${30+i*56}" cy="${292+(i%2)*14}" r="${11+(i%3)*3}" fill="#a8323a"/>`;
+  if(dru)o+=bb("rpeb","bru","#f2d36b");
+  o+=`<path d="M0,259 H${W}" stroke="#f6e2b5" stroke-width="2.5"/>`;
+  o+=bb("rpe","rpeb","#d9733f");
+  if(wet)o+=bb("prb","rpe","rgba(232,212,140,.6)");
+  o+=bb("pr","prb","#f3cf86")+bb("pr","prb","url(#d6p)","opacity='.55'");
+  o+=bb("onl","pr","#6d3a52")+bb("inl","onl","#9b5a66")+bb("gcl","inl","#c98a7a")+bb("ilm","gcl","#f2e3d0");
+  if(wet){
+    o+=`<path d="M300,262 C296,250 310,244 318,236 C326,228 312,222 300,230 C290,238 300,214 316,214 C336,214 340,232 352,226 C364,220 350,206 338,212 M340,262 C346,248 362,246 368,232 C374,220 360,214 352,220 M322,262 C318,248 330,240 334,228" fill="none" stroke="#e0473c" stroke-width="2.4" stroke-linecap="round"/>`;
+    o+=`<ellipse cx="384" cy="238" rx="20" ry="7" fill="#8e1b1b" fill-opacity=".9"/>`;
+    o+=T(320,40,"Néovaisseaux")+L(320,48,324,222);
+    o+=T(110,72,"Liquide sous-rétinien","start")+L(190,78,262,236);
+  }
+  if(dru)o+=T(230,48,"Drusen","middle","warn")+L(230,56,230,(B[58].rpeb+258)/2);
+  o+=T(30,60,"Vitré","start","gel");
+  const q=B[136];
+  o+=col([{t:"Fibres optiques",ay:(q.ilm+q.gcl)/2},{t:"Ganglionnaires",ay:(q.gcl+q.inl)/2},{t:"Nucléaire interne",ay:(q.inl+q.onl)/2},{t:"Nucléaire externe",ay:(q.onl+q.pr)/2},{t:"Photorécepteurs",ay:(q.pr+q.prb)/2},{t:"Épithélium pigm.",ay:(q.rpe+q.rpeb)/2},{t:"Membrane de Bruch",ay:259},{t:"Choroïde",ay:296},{t:"Sclère",ay:364}],572,30,392);
+  return {W:760,svg:o};
+}
+
+const Z=[
+ {id:"segment-anterieur",name:"Segment antérieur",tag:"Cornée, iris, cristallin, angle",vb:[117,190,406,260],hit:`<ellipse cx="322" cy="320" rx="64" ry="120"/>`,mk:[318,320],draw:dAnt,
+  intro:"La partie avant de l'œil. La cornée, transparente, laisse entrer la lumière ; l'iris règle son passage par la pupille ; le cristallin fait la mise au point. L'humeur aqueuse, produite par le corps ciliaire, traverse la pupille et s'évacue par l'angle iridocornéen.",
+  st:[["segment-anterieur","Normal","Milieux transparents, angle ouvert : l'humeur aqueuse s'évacue librement et la pression reste stable."],
+      ["cataracte","Cataracte","Le cristallin s'opacifie progressivement : vision voilée, éblouissement, couleurs ternies. Le traitement est chirurgical : le cristallin est remplacé par un implant."],
+      ["fermeture-angle","Glaucome par fermeture de l'angle","L'iris bombe vers l'avant et ferme l'angle : l'humeur aqueuse ne s'évacue plus et la pression monte. La crise aiguë (œil rouge, douloureux, vision brouillée) est une urgence ; on traite par laser (iridotomie) ou chirurgie."]]},
+ {id:"base-du-vitre",name:"Base du vitré et périphérie",tag:"Ora serrata, déchirure, décollement",vb:[265,100,250,160],hit:`<circle cx="392" cy="182" r="38"/><circle cx="392" cy="458" r="38"/>`,mk:[398,188],draw:dBase,
+  intro:"Le vitré est solidement ancré à la périphérie de la rétine, de part et d'autre de l'ora serrata : c'est la base du vitré. C'est à sa limite que naissent la plupart des déchirures de la rétine.",
+  st:[["base-du-vitre","Normal","Le gel vitréen est attaché à la base, sans tension sur la rétine."],
+      ["dechirure","Déchirure","En se décollant, le vitré peut tirer sur la rétine et la déchirer (déchirure « en fer à cheval »). Signes d'alerte : éclairs, nouvelles mouches volantes. Traitée à temps par laser, elle n'évolue pas vers le décollement."],
+      ["decollement-retine","Décollement de rétine","Le liquide passe par la déchirure et soulève la rétine : une ombre ou un voile envahit le champ visuel. C'est une urgence chirurgicale (indentation ou vitrectomie)."],
+      ["indentation","Traitement par indentation","Un élément en silicone, suturé sur la sclère, rapproche la paroi de la déchirure, fermée par cryothérapie. Intervention menée par l'extérieur de l'œil, sans vitrectomie, adaptée à de nombreux décollements de rétine."]]},
+ {id:"vitre",name:"Vitré",tag:"Gel, décollement postérieur, hémorragie",vb:[260,141,560,358],hit:`<circle cx="548" cy="320" r="112"/>`,mk:[548,320],draw:dVit,
+  intro:"Gel transparent qui remplit la plus grande partie de l'œil. On distingue le vitré antérieur, derrière le cristallin, et le vitré postérieur, limité par la hyaloïde postérieure au contact de la rétine.",
+  st:[["vitre","Normal","Chez le sujet jeune, le gel est homogène et adhère à toute la surface de la rétine."],
+      ["dpv","Décollement postérieur du vitré","Avec l'âge, le gel se liquéfie et se détache de la rétine. Il provoque des corps flottants (anneau de Weiss) et parfois des éclairs. Le plus souvent bénin, il impose un fond d'œil pour éliminer une déchirure."],
+      ["hemorragie-vitre","Hémorragie du vitré","Du sang dans le vitré (rétinopathie diabétique, déchirure, occlusion veineuse) brouille brutalement la vision. Si le sang ne se résorbe pas ou si la cause l'exige, une vitrectomie retire le vitré."]]},
+ {id:"macula",name:"Macula",tag:"Membrane, trou maculaire, traction",vb:[675,269,160,102],hit:`<circle cx="752" cy="314" r="26"/>`,mk:[742,312],draw:dMac,
+  intro:"Centre de la rétine, responsable de la vision fine : lecture, visages, couleurs. En son centre, la fovéa forme une petite dépression où les photorécepteurs sont les plus serrés.",
+  st:[["macula","Normal","La dépression fovéolaire est régulière, toutes les couches sont en place."],
+      ["membrane-epiretinienne","Membrane épirétinienne","Une fine membrane se forme à la surface de la macula et se rétracte : la rétine s'épaissit et se plisse, les lignes paraissent ondulées. Si la gêne est importante : vitrectomie avec pelage de la membrane."],
+      ["trou-maculaire","Trou maculaire","Une ouverture de pleine épaisseur au centre de la fovéa : tache centrale et déformation. Traitement : vitrectomie, pelage de la limitante interne et tamponnement par gaz."],
+      ["traction-vitreomaculaire","Traction vitréomaculaire","Le vitré reste accroché à la fovéa et la tire vers l'avant : déformation et baisse de vision. Elle peut évoluer vers un trou maculaire."]]},
+ {id:"papille",name:"Papille et nerf optique",tag:"Excavation, glaucome",vb:[680,310,220,141],hit:`<circle cx="768" cy="382" r="28"/>`,mk:[762,378],draw:dPap,
+  intro:"La papille est le point où les fibres optiques quittent l'œil pour former le nerf optique, à travers la lame criblée. Son centre, l'excavation, est normalement petit.",
+  st:[["papille","Normal","Anneau neurorétinien épais, excavation réduite (rapport C/D faible)."],
+      ["glaucome","Glaucome","Les fibres optiques disparaissent progressivement : l'excavation s'élargit et le champ visuel se rétrécit, sans douleur. Le dépistage associe pression oculaire, OCT et champ visuel ; on traite par collyres, laser ou chirurgie."]]},
+ {id:"paroi",name:"Rétine, choroïde, sclère",tag:"Couches de la paroi, DMLA",vb:[590,86,200,128],hit:`<circle cx="662" cy="130" r="34"/>`,mk:[671,133],draw:dPar,
+  intro:"La paroi de l'œil compte trois tuniques : la rétine, qui capte la lumière ; la choroïde, très vascularisée, qui la nourrit ; la sclère, coque blanche protectrice. Entre rétine et choroïde : l'épithélium pigmentaire et la membrane de Bruch.",
+  st:[["paroi","Normal","Couches régulières, épithélium pigmentaire continu sur la membrane de Bruch."],
+      ["drusen","DMLA : drusen","Les drusen sont des dépôts jaunâtres sous l'épithélium pigmentaire, premier signe de la DMLA. Ils peuvent évoluer vers une atrophie ou une forme humide : une surveillance régulière s'impose."],
+      ["dmla-humide","DMLA humide","Des néovaisseaux issus de la choroïde franchissent la membrane de Bruch et laissent fuir liquide et sang sous la rétine : déformation et baisse rapide de la vision centrale. Traitement par injections intravitréennes."]]}
+];
+
+const stage=document.getElementById("stage"),main=document.getElementById("main"),det=document.getElementById("detail"),panel=document.getElementById("panel"),hits=document.getElementById("mHits");
+const FULL=[0,0,1000,640];let vb=FULL.slice(),cur=null,state=null,busy=false;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+hits.innerHTML=Z.map(z=>`<g class="hit" data-z="${z.id}" tabindex="0" role="button" aria-label="${z.name}">${z.hit}</g>`).join("")+
+  Z.map(z=>`<g class="mk"><circle class="r" cx="${z.mk[0]}" cy="${z.mk[1]}" r="7"/><circle class="c" cx="${z.mk[0]}" cy="${z.mk[1]}" r="5"/></g>`).join("");
+
+function sizeMain(){const sc=stage.clientWidth/1000;stage.classList.toggle("compact",sc<.5);main.style.setProperty("--fs",Math.min(20,Math.max(14,12/sc))+"px")}
+function animVB(to,dur,cb){
+  const from=vb.slice(),t0=performance.now();if(RM)dur=0;
+  const step=t=>{const p=dur?Math.min(1,(t-t0)/dur):1,e=p<.5?4*p*p*p:1-((-2*p+2)**3)/2;
+    vb=from.map((a,i)=>a+(to[i]-a)*e);main.setAttribute("viewBox",vb.map(f1).join(" "));
+    if(p<1)requestAnimationFrame(step);else cb&&cb()};
+  requestAnimationFrame(step);
+}
+function drawDetail(){
+  const z=Z.find(q=>q.id===cur);
+  const probe=z.draw(state.id);const sc=Math.min(stage.clientWidth/probe.W,stage.clientHeight/400);
+  FS=Math.min(19,Math.max(13,11.5/sc));
+  const r=z.draw(state.id);
+  det.innerHTML=`<svg class="swap" viewBox="0 0 ${r.W} 400" style="--fs:${f1(FS)}px" role="img" aria-label="${z.name} : ${state.name}">${r.svg}</svg>`;
+}
+function setHash(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
+function home(){
+  panel.innerHTML=`<h2>Explorer l'œil</h2><p>Six régions à découvrir. Chaque vue détaillée montre l'anatomie normale, puis les principales maladies qui la touchent.</p><div class="zl">${Z.map(z=>`<button class="zb" data-z="${z.id}"><i></i><span><b>${z.name}</b><small>${z.tag}</small></span></button>`).join("")}</div>`;
+}
+function renderPanel(){
+  const z=Z.find(q=>q.id===cur),i=Z.indexOf(z),pv=Z[(i+Z.length-1)%Z.length],nx=Z[(i+1)%Z.length];
+  panel.innerHTML=`<button class="back" data-act="back">← Vue d'ensemble</button><h2>${z.name}</h2><p>${z.intro}</p>
+  <div class="seg" role="group" aria-label="Pathologies">${z.st.map(s=>`<button data-s="${s[0]}" aria-pressed="${s[0]===state.id}">${s[1]}</button>`).join("")}</div>
+  <div class="st"><h3>${state.name}</h3><p>${state.text}</p></div>
+  <div class="nav"><button data-z="${pv.id}">‹ ${pv.name}</button><button data-z="${nx.id}">${nx.name} ›</button></div>`;
+}
+function open(zid,sid){
+  const z=Z.find(q=>q.id===zid);if(!z||busy)return;
+  const s=z.st.find(q=>q[0]===sid)||z.st[0];state={id:s[0],name:s[1],text:s[2]};
+  setHash(state.id);
+  if(cur===zid&&stage.classList.contains("zoomed")){drawDetail();renderPanel();return}
+  if(stage.classList.contains("zoomed")){cur=zid;vb=z.vb.slice();main.setAttribute("viewBox",vb.join(" "));drawDetail();renderPanel();return}
+  cur=zid;renderPanel();busy=true;
+  animVB(z.vb,750,()=>{drawDetail();stage.classList.add("zoomed");busy=false});
+}
+function back(){
+  if(busy)return;cur=null;setHash("");home();
+  if(!stage.classList.contains("zoomed")){animVB(FULL,0);return}
+  stage.classList.remove("zoomed");busy=true;
+  setTimeout(()=>animVB(FULL,700,()=>{busy=false}),RM?0:300);
+}
+function fromHash(){
+  const h=decodeURIComponent(location.hash.slice(1));if(!h){if(cur)back();return}
+  const z=Z.find(q=>q.id===h||q.st.some(s=>s[0]===h));if(z)open(z.id,h);
+}
+hits.addEventListener("click",e=>{const g=e.target.closest(".hit");if(g)open(g.dataset.z)});
+hits.addEventListener("keydown",e=>{const g=e.target.closest(".hit");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(g.dataset.z)}});
+panel.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.act==="back")back();else if(b.dataset.s)open(cur,b.dataset.s);else if(b.dataset.z)open(b.dataset.z)});
+panel.addEventListener("mouseover",e=>{const b=e.target.closest(".zb");hits.querySelectorAll(".hit").forEach(h=>h.classList.toggle("on",!!b&&h.dataset.z===b.dataset.z))});
+panel.addEventListener("mouseleave",()=>hits.querySelectorAll(".hit").forEach(h=>h.classList.remove("on")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur)back()});
+window.addEventListener("hashchange",fromHash);
+const ro=new ResizeObserver(()=>{sizeMain();if(cur&&stage.classList.contains("zoomed"))drawDetail()});ro.observe(stage);
+sizeMain();home();
+if(location.hash)setTimeout(fromHash,60);
+}
+</script>
+</body>
+</html>

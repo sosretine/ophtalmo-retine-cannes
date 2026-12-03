@@ -18,6 +18,7 @@ Le cabinet prend en charge la chirurgie de la rétine à Cannes et dans les Alpe
 - [La chirurgie par endoscopie](https://www.ophtalmo-retine-cannes.fr/endoscopie): vidéo-endoscopie endoculaire
 
 ## Pathologies de la rétine
+- [Anatomie de l'œil](https://www.ophtalmo-retine-cannes.fr/anatomie-oeil): schéma interactif de l'œil (segment antérieur, vitré, rétine, macula, papille) et des principales maladies
 - [Décollement de rétine](https://www.ophtalmo-retine-cannes.fr/pathologies/decollement-de-retine): signes d'alerte, conduite à tenir en urgence, chirurgie
 - [Déchirure de la rétine](https://www.ophtalmo-retine-cannes.fr/pathologies/dechirure-de-retine): signes, traitement au laser
 - [Trou maculaire](https://www.ophtalmo-retine-cannes.fr/pathologies/trou-maculaire): chirurgie par vitrectomie, position bulle
