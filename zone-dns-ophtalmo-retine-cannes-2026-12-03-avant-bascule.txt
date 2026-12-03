@@ -1,0 +1,26 @@
+$TTL 3600
+@	IN SOA dns11.ovh.net. tech.ovh.net. (2096275868 86400 3600 3600000 300)
+        IN NS     dns11.ovh.net.
+        IN NS     ns11.ovh.net.
+        IN MX     10 mx3.mail.ovh.net.
+        IN MX     1 mx4.mail.ovh.net.
+        IN A     213.186.33.16
+        IN AAAA     2001:41d0:1:1b00:213:186:33:16
+        IN TXT     "v=spf1 include:mx.ovh.com ~all"
+        IN TXT     "1|www.ophtalmo-retine-cannes.fr"
+        IN TXT     "google-site-verification=OnogYov29ouLO65YBT3YW0BF-SvLBr4DJkl17vyuZAg"
+_autodiscover._tcp        IN SRV     0 0 443 mailconfig.ovh.net.
+_imaps._tcp        IN SRV     0 0 993 ssl0.ovh.net.
+_submission._tcp        IN SRV     0 0 465 ssl0.ovh.net.
+autoconfig        IN CNAME     mailconfig.ovh.net.
+ftp        IN CNAME     ophtalmo-retine-cannes.fr.
+imap        IN CNAME     ssl0.ovh.net.
+mail        IN CNAME     ssl0.ovh.net.
+pop3        IN CNAME     ssl0.ovh.net.
+smtp        IN CNAME     ssl0.ovh.net.
+www        IN MX     1 mx4.mail.ovh.net.
+www        IN MX     10 mx3.mail.ovh.net.
+www        IN A     213.186.33.16
+www        IN AAAA     2001:41d0:1:1b00:213:186:33:16
+www        IN TXT     "3|welcome"
+www        IN TXT     "l|fr"

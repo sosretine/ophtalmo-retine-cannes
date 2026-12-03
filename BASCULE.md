@@ -1,6 +1,6 @@
 # Bascule de ophtalmo-retine-cannes.fr vers le nouveau site
 
-Préparation commencée le 19 novembre 2026, mise à jour le 21 novembre 2026 (passage à Cloudflare Pages le soir). Le domaine pointe toujours vers l'ancien WordPress : rien n'est actif tant que les DNS ne sont pas modifiés.
+Préparation commencée le 19 novembre 2026, mise à jour le 21 novembre 2026 (passage à Cloudflare Pages le soir). **Bascule effectuée le 3 décembre 2026 vers 19 h** : la ligne `www` de la zone OVH est un CNAME vers `ophtalmo-retine-cannes.pages.dev` ; domaine personnalisé actif dans Cloudflare Pages, certificat SSL émis. Copie de la zone juste avant la bascule : `zone-dns-ophtalmo-retine-cannes-2026-12-03-avant-bascule.txt`. Le domaine nu reste sur l'hébergement OVH (le WordPress, non modifié, redirige vers www en gardant le chemin) ; l'ancien WordPress reste en place tant que la sauvegarde de sa base n'est pas récupérée.
 
 ## Décisions prises
 
