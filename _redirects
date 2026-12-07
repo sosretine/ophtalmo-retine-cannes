@@ -94,4 +94,15 @@
 # Anciens plans du site WordPress (Yoast) vers le nouveau plan du site
 /sitemap_index.xml /sitemap.xml 301
 /wp-sitemap.xml /sitemap.xml 301
-/*-sitemap.xml /sitemap.xml 301
+# Liste explicite : un motif « /*-sitemap.xml » capturait aussi /sitemap.xml et créait une boucle de redirection (corrigé le 07/12/2026)
+/page-sitemap.xml /sitemap.xml 301
+/slider-sitemap.xml /sitemap.xml 301
+/activite-sitemap.xml /sitemap.xml 301
+/conference-sitemap.xml /sitemap.xml 301
+/communication-sitemap.xml /sitemap.xml 301
+/travaux-sitemap.xml /sitemap.xml 301
+/video-sitemap.xml /sitemap.xml 301
+/pathologie-sitemap.xml /sitemap.xml 301
+/category-sitemap.xml /sitemap.xml 301
+/post-sitemap.xml /sitemap.xml 301
+/author-sitemap.xml /sitemap.xml 301
