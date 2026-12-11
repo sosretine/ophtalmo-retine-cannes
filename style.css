@@ -245,3 +245,8 @@ nav.main a.lang{font-weight:700;font-size:13px;letter-spacing:.08em;border:1px s
 nav.main a.btn{background:var(--blue);border-color:var(--blue)}
 .page-head{background-color:var(--navy)}
 @media (max-width:860px){.topbar .wrap{justify-content:center;gap:4px 14px}.topbar .wrap>span:first-child{display:none}}
+.video-cta{background:var(--sky);border:1px solid var(--sky-2);border-radius:14px;padding:20px 24px;margin:0 0 32px}
+.video-cta .video-cta-title{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--navy);line-height:1.2;margin:0 0 6px}
+.video-cta .video-cta-title svg{flex:none;width:34px;height:34px;padding:9px;border-radius:50%;background:var(--red);color:#fff}
+.video-cta>p{margin:0 0 14px}
+.video-cta .videos a:first-child{background:var(--navy);border-color:var(--navy);color:#fff}
