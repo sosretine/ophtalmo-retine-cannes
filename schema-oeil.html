@@ -92,8 +92,8 @@ footer{max-width:1240px;margin:18px auto 0;color:var(--mute);font-size:13px}
 @keyframes dmZap{0%{opacity:0;transform:scale(.4)}3%{opacity:1;transform:scale(1)}6%{opacity:.35}9%{opacity:1}12%{opacity:.35}14%{opacity:1}16%,100%{opacity:0}}
 .dm-ch1{animation:dmCh1 6s linear infinite}
 @keyframes dmCh1{0%,28%{opacity:0}34%,92%{opacity:1}98%,100%{opacity:0}}
-.dm-ist{animation:dmIst 1.4s ease-out .3s both}
-@keyframes dmIst{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+.dm-ist{animation:dmIst 5s ease-in-out infinite}
+@keyframes dmIst{0%{transform:translateX(-60px);opacity:0}10%{opacity:1}35%,88%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 @media(prefers-reduced-motion:reduce){.mk .r,.flow,.dm-probe,.dm-zap,.dm-ch,.dm-ist{animation:none}#main,#detail{transition:none}.swap{animation:none}}
 </style>
 </head>
@@ -264,7 +264,7 @@ const BG=`<rect x="-20" y="-20" width="820" height="440" fill="#0f2344"/>`;
 /* ---------- Segment antérieur ---------- */
 function dAnt(s){
   if(["trabeculectomie","preserflo","valve"].includes(s))return dFil(s);
-  if(s==="migs")return dMigs();
+  if(s==="elios"||s==="istent")return dMigs(s);
   const cl=s==="fermeture-angle",cat=s==="cataracte";
   const iris=cl?"M170,56 Q158,122 222,150 L231,147 Q176,112 184,52 Z M170,344 Q158,278 222,250 L231,253 Q176,288 184,348 Z"
                :"M172,56 Q200,100 222,150 L231,147 Q212,98 186,53 Z M172,344 Q200,300 222,250 L231,253 Q212,302 186,347 Z";
@@ -374,7 +374,8 @@ function dFil(s){
 }
 
 /* ---------- Chirurgie micro-invasive : iStent et laser ELIOS (gros plan de l'angle) ---------- */
-function dMigs(){
+function dMigs(mode){
+  const el=mode==="elios";
   // trabéculum : bord scléral de P1 (Schwalbe) à P2 (éperon) ; N = normale vers le canal de Schlemm
   const P1=[330,186],P2=[445,236],N=[.399,-.917],TH=14;
   const at=(t,k)=>[P1[0]+t*(P2[0]-P1[0])+k*N[0],P1[1]+t*(P2[1]-P1[1])+k*N[1]];
@@ -405,34 +406,34 @@ function dMigs(){
   for(const k of [-4.5,-9.5]){const a=at(0,k),b=at(1,k);m+=`M${f1(a[0])},${f1(a[1])} L${f1(b[0])},${f1(b[1])} `}
   o+=`<path d="${m}" stroke="#a88a5e" stroke-width="1"/>`;
   // micro-canaux ELIOS (apparaissent tour à tour) et éclair du laser
-  const sites=[.42];
+  const sites=el?[.42]:[];
   sites.forEach((t,i)=>{const a=at(t,-TH-1),b=at(t,4);
     o+=`<g class="dm-ch dm-ch${i+1}"><path d="M${f1(a[0])},${f1(a[1])} L${f1(b[0])},${f1(b[1])}" stroke="#0f2344" stroke-width="7"/><path d="M${f1(a[0])},${f1(a[1])} L${f1(b[0])},${f1(b[1])}" stroke="#8cc4ef" stroke-width="4"/></g>`;
     const s=at(t,-TH);o+=`<circle class="dm-zap" style="animation-delay:1.2s" cx="${f1(s[0])}" cy="${f1(s[1])}" r="13" fill="url(#dmz)"/>`;
   });
   // iStent (implant en titane : collerette dans la chambre, tête dans le canal)
-  const S=at(.85,0);
-  o+=`<g transform="translate(${f1(S[0])} ${f1(S[1])}) rotate(-66.5)"><g class="dm-ist">
+  const S=at(.5,0);
+  if(!el)o+=`<g transform="translate(${f1(S[0])} ${f1(S[1])}) rotate(-66.5)"><g class="dm-ist">
     <path class="flow" d="M-48,0 L-24,0" fill="none" stroke="#8cc4ef" stroke-width="2.2" marker-end="url(#dma)"/>
     <rect x="-21" y="-7" width="4" height="14" rx="1.5" fill="#cfd8e3" stroke="#7d8fa3"/>
     <rect x="-17" y="-2.6" width="27" height="5.2" fill="#cfd8e3" stroke="#7d8fa3"/>
     <circle cx="11" cy="0" r="3.6" fill="#cfd8e3" stroke="#7d8fa3"/></g></g>`;
   // fibre laser ELIOS (entre par une petite incision de la cornée, hors champ à gauche)
-  o+=`<g class="dm-probe" style="transform:translate(323.5px,211.1px)"><g transform="rotate(10)">
+  if(el)o+=`<g class="dm-probe" style="transform:translate(323.5px,211.1px)"><g transform="rotate(10)">
     <rect x="-460" y="-4" width="452" height="8" rx="2" fill="#c9d6e3" stroke="#7d8fa3"/>
     <rect x="-9" y="-2.6" width="9" height="5.2" rx="1.5" fill="#e2c8ff"/></g></g>`;
   o+=`</g>`;
   const P=(q,dx=0,dy=0)=>{const r=X(q);return [r[0]+dx,r[1]+dy]};
-  const ch=P(at(.42,-TH)),tb=P(at(.08,-7)),cs=P([373.2,193.8]),st=P(at(.85,-19)),pr=P([280,203.5]);
+  const ch=P(at(.42,-TH)),tb=P(at(.08,-7)),cs=P([373.2,193.8]),st=P(at(.5,-19)),pr=P([280,203.5]);
   o+=T(66,35,"Cornée");
   o+=T(575,140,"Sclère","middle","dark");
   o+=T(230,75,"Canal de Schlemm","start","dark")+L(290,82,cs[0],cs[1]);
   o+=T(40,118,"Trabéculum","start")+L(110,124,tb[0],tb[1]);
-  o+=T(20,232,"Fibre laser ELIOS","start")+L(70,220,pr[0],pr[1]);
+  if(el)o+=T(20,232,"Fibre laser ELIOS","start")+L(70,220,pr[0],pr[1]);
   o+=T(200,285,"Chambre antérieure");
   o+=T(100,340,"Iris");
-  o+=T(250,350,"Micro-canal","start")+T(250,350+FS*1.15,"créé par le laser","start")+L(290,337,ch[0],ch[1]+3);
-  o+=T(486,282,"iStent","start")+T(486,282+FS*1.15,"(micro-implant)","start")+L(482,276,st[0]+4,st[1]+2);
+  if(el)o+=T(250,350,"Micro-canal","start")+T(250,350+FS*1.15,"créé par le laser","start")+L(290,337,ch[0],ch[1]+3);
+  if(!el)o+=T(20,226,"iStent","start")+T(20,226+FS*1.15,"(micro-implant en titane)","start")+L(110,214,st[0]-6,st[1]);
   o+=T(560,372,"Corps ciliaire");
   return {W:640,svg:o};
 }
@@ -624,7 +625,8 @@ const Z=[
       ["trabeculectomie","Chirurgie filtrante : trabéculectomie","Sous un volet de sclère, on ouvre une petite fenêtre (sclérostomie) entre la chambre antérieure et l'espace sous la conjonctive. L'humeur aqueuse passe sous le volet, dont les sutures règlent le débit, et forme une bulle de filtration où elle est résorbée : la pression baisse. Une iridectomie périphérique évite que l'iris ne bouche l'orifice ; un antimétabolite (mitomycine C) limite la cicatrisation."],
       ["preserflo","Chirurgie filtrante : PreserFlo","Un microtube souple de 8,5 mm relie la chambre antérieure à l'espace sous la conjonctive et la capsule de Tenon. Ses ailettes le maintiennent dans une petite poche sclérale. L'humeur aqueuse forme une bulle de filtration plus en arrière qu'avec la trabéculectomie. L'intervention est moins invasive ; elle se fait aussi avec de la mitomycine C."],
       ["valve","Chirurgie filtrante : valve de drainage","Un tube en silicone, placé dans la chambre antérieure, conduit l'humeur aqueuse vers une plaque fixée sur la sclère, loin en arrière du limbe. La valve limite le débit pour éviter une pression trop basse. Une capsule fibreuse se forme autour de la plaque et résorbe l'humeur aqueuse ; le tube est recouvert d'une greffe de protection. On la réserve surtout aux glaucomes difficiles ou après échec d'une autre chirurgie."],
-      ["migs","Chirurgie micro-invasive : iStent et laser ELIOS","Deux façons de rouvrir la voie naturelle d'évacuation de l'humeur aqueuse, à travers le trabéculum, sans bulle de filtration. L'iStent est un micro-implant en titane, glissé dans le trabéculum : sa tête se loge dans le canal de Schlemm. Le laser ELIOS (Bausch + Lomb) ne laisse aucun implant : une fine fibre optique, introduite par une petite incision de la cornée, est appliquée contre le trabéculum ; un laser excimer froid (ultraviolet de 308 nm) y perce une dizaine de micro-canaux vers le canal de Schlemm. La conjonctive est préservée. Ces techniques s'adressent surtout au glaucome à angle ouvert débutant à modéré, souvent au cours d'une chirurgie de la cataracte."]]},
+      ["elios","Chirurgie micro-invasive : laser ELIOS","Le laser ELIOS (Bausch + Lomb) rouvre la voie naturelle d'évacuation de l'humeur aqueuse sans laisser d'implant. Une fine fibre optique, introduite par une petite incision de la cornée, est appliquée contre le trabéculum ; un laser excimer froid (ultraviolet de 308 nm) y perce une dizaine de micro-canaux vers le canal de Schlemm (un seul est montré ici). Pas de bulle de filtration, conjonctive préservée. Il s'adresse surtout au glaucome à angle ouvert débutant à modéré, souvent au cours d'une chirurgie de la cataracte."],
+      ["istent","Chirurgie micro-invasive : iStent","L'iStent est un micro-implant en titane, le plus petit implant utilisé en chirurgie oculaire. Glissé par l'intérieur de l'œil à travers le trabéculum, il garde la collerette dans la chambre antérieure et loge sa tête dans le canal de Schlemm : l'humeur aqueuse retrouve sa voie naturelle d'évacuation, sans bulle de filtration et sans toucher la conjonctive. Il est le plus souvent posé au cours d'une chirurgie de la cataracte, dans le glaucome à angle ouvert débutant à modéré."]]},
  {id:"base-du-vitre",name:"Base du vitré et périphérie",tag:"Ora serrata, déchirure, décollement",vb:[265,100,250,160],hit:`<circle cx="392" cy="182" r="38"/><circle cx="392" cy="458" r="38"/>`,mk:[398,188],draw:dBase,
   intro:"Le vitré est solidement ancré à la périphérie de la rétine, de part et d'autre de l'ora serrata : c'est la base du vitré. C'est à sa limite que naissent la plupart des déchirures de la rétine.",
   st:[["base-du-vitre","Normal","Le gel vitréen est attaché à la base, sans tension sur la rétine."],
