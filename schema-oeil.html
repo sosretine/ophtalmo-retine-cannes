@@ -440,6 +440,8 @@ function dMigs(mode){
 
 /* ---------- Base du vitré ---------- */
 function dBase(s){
+  if(s==="endoscopie")return dEndo();
+  if(s==="vitrectomie")return dVitrecto();
   const ind=s==="indentation",tear=s==="dechirure"||s==="decollement-retine",det=s==="decollement-retine";
   const w=x=>72-28*(1-((x-310)/320)**2)+(ind?26*E(-(((x-330)/50)**2)):0);
   const d=x=>det?64*ss(300,390,x):0;
@@ -616,6 +618,209 @@ function dPar(s){
   return {W:760,svg:o};
 }
 
+/* ---------- Endoscopie endoculaire et vitrectomie (coupe verticale de l'œil entier) ---------- */
+const EC=[235,185],DG=Math.PI/180,ORA=237.6,TEAR=[243,248];
+const EP=(a,r)=>[EC[0]+r*Math.cos(a*DG),EC[1]+r*Math.sin(a*DG)];
+const EPT=(a,r)=>{const p=EP(a,r);return f1(p[0])+","+f1(p[1])};
+const EA=(r,a1,a2)=>`M${EPT(a1,r)} A${r},${r} 0 ${a2-a1>180?1:0} 1 ${EPT(a2,r)}`;
+const VCAV=`M${EPT(222,136)} A136,136 0 1 1 ${EPT(138,136)} Q180,185 ${EPT(222,136)} Z`;
+const sg=(t,a,b)=>{const p=Math.min(1,Math.max(0,(t-a)/(b-a)));return p<.5?2*p*p:1-2*(1-p)*(1-p)};
+let ANIM0=0;
+function eyeBack(){
+  let s=BG+`<defs><radialGradient id="evg"><stop offset="0" stop-color="#a9d3f5" stop-opacity=".16"/><stop offset="1" stop-color="#a9d3f5" stop-opacity=".05"/></radialGradient>
+  <linearGradient id="enn" x1="0" x2="1"><stop offset="0" stop-color="#f3dcae"/><stop offset="1" stop-color="#d9b77c"/></linearGradient>
+  <radialGradient id="eli"><stop offset="0" stop-color="#f4faff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc3e6" stop-opacity=".7"/></radialGradient>
+  <linearGradient id="eir" x1="0" x2="1"><stop offset="0" stop-color="#8a5c36"/><stop offset="1" stop-color="#4a2f1c"/></linearGradient></defs>`;
+  s+=`<path d="M378,169 C395,169 405,168 418,167 L418,205 C405,204 395,202 378,202 Z" fill="url(#enn)"/>`;
+  s+=`<path d="${VCAV}" fill="url(#evg)"/>`;
+  s+=`<path d="${EA(150,209,511)}" fill="none" stroke="#f3efe8" stroke-width="10"/>`;
+  s+=`<path d="${EA(143.5,212,508)}" fill="none" stroke="#8e2b2b" stroke-width="5"/>`;
+  s+=`<path d="${EA(140,219,ORA)} ${EA(140,360-ORA,141)}" fill="none" stroke="#7a2e2e" stroke-width="5"/>`;
+  s+=`<path d="${EA(139.5,300,360+122.4)}" fill="none" stroke="#e98a6e" stroke-width="4"/>`;
+  s+=`<ellipse cx="373" cy="185.5" rx="3" ry="9" fill="#e3a94a"/>`;
+  const cb=[[208,147],[221,145],[221,138.5],[216,131],[213,121],[209,118],[205,128]];
+  [0,1].forEach(m=>{s+=`<path d="M${cb.map(([a,r])=>EPT(m?360-a:a,r)).join(" L")} Z" fill="#a33a3a"/>`;
+    s+=`<path d="M${EPT(m?149:211,121)} L${EPT(m?147:213,133)} M${EPT(m?146:214,124)} L${EPT(m?144:216,135)}" stroke="#d8e8f5" stroke-opacity=".6" stroke-width="1"/>`});
+  s+=`<path d="${EA(132,225,250)} ${EA(132,110,135)}" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="12" stroke-linecap="round"/>`;
+  return s;
+}
+function eyeFront(opq,lensOp){
+  let s=`<path d="M103.8,112.3 Q34,185 103.8,257.7 L113,250 L113,120 Z" fill="#8cc4ef" fill-opacity=".14"/>`;
+  s+=`<path d="M128,134 L126,121 M136,133 L134,119 M128,236 L126,249 M136,237 L134,251" stroke="#e6f2ff" stroke-opacity=".5" stroke-width="1"/>`;
+  s+=`<ellipse cx="138" cy="185" rx="25" ry="52" fill="url(#eli)" stroke="#e6f2ff" stroke-width="1.5" opacity="${lensOp}"/>`;
+  s+=`<path d="M104,115 L112,121 L114,160 L108,161 Z M104,255 L112,249 L114,210 L108,209 Z" fill="url(#eir)"/>`;
+  if(opq)s+=`<path d="M103.8,112.3 Q34,185 103.8,257.7" fill="none" stroke="#d5dbe3" stroke-width="11" stroke-linecap="round"/><path d="M98,124 Q42,185 98,246" fill="none" stroke="#97a3b3" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+  else s+=`<path d="M103.8,112.3 Q34,185 103.8,257.7" fill="none" stroke="#bfe3ff" stroke-width="8" stroke-linecap="round"/>`;
+  return s;
+}
+/* sonde rigide : tige, poignée, pointe ; l'origine locale est la pointe, l'axe +x */
+const probe=(id,tip,hand=55,shaft=185)=>`<g id="${id}"><g id="${id}S">
+  <rect x="${-shaft-hand}" y="-4.5" width="${hand}" height="9" rx="3" fill="#5d6b7d" stroke="#a9b6c6"/>
+  <rect x="${-shaft}" y="-1.7" width="${shaft}" height="3.4" rx="1" fill="#c9d6e3" stroke="#7d8fa3" stroke-width=".6"/>${tip}</g></g>`;
+
+/* Endoscopie : la sonde passe par la pars plana, la caméra filme derrière l'iris */
+const ENT=[134.6,296.5],MX=555,MY=128,MR=60;
+function dEndo(){
+  let o=eyeBack();
+  o+=`<defs><clipPath id="enClip"><circle cx="${MX}" cy="${MY}" r="${MR}"/></clipPath>
+  <linearGradient id="enCP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0603f"/><stop offset="1" stop-color="#5e2318"/></linearGradient>
+  <linearGradient id="enRt" x1="0" x2="1"><stop offset="0" stop-color="#b44a2c"/><stop offset="1" stop-color="#d4653b"/></linearGradient>
+  <linearGradient id="enVB" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".2"/><stop offset=".7" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="enVg"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs>`;
+  // rétine périphérique supérieure, déchirure en fer à cheval et traction du vitré
+  o+=`<path d="${EA(139.5,ORA,TEAR[0])} ${EA(139.5,TEAR[1],300)}" fill="none" stroke="#e98a6e" stroke-width="4"/>`;
+  o+=`<path d="M${EPT(243,139.5)} Q${EPT(244.2,128)} ${EPT(248.5,121.5)}" fill="none" stroke="#e98a6e" stroke-width="3.5" stroke-linecap="round"/>`;
+  o+=`<path d="M${EPT(248.5,121.5)} Q205,110 200,165" fill="none" stroke="#dcebfa" stroke-opacity=".4" stroke-width="1.4"/>`;
+  o+=`<g id="enEL" opacity="0">${[240.4,250.6].map(a=>`<circle cx="${f1(EP(a,139.5)[0])}" cy="${f1(EP(a,139.5)[1])}" r="3" fill="#f6efe0"/>`).join("")}</g>`;
+  // champ de vision de la caméra
+  o+=`<polygon id="enCone" points="0,0 0,0 0,0" fill="#fff3c4" fill-opacity=".17" opacity="0"/>`;
+  // câble vers l'écran, puis la sonde
+  o+=`<path id="enCab" d="" fill="none" stroke="#46566c" stroke-width="4" stroke-linecap="round"/>`;
+  o+=probe("enP",`<circle r="6" fill="#fff3c4" fill-opacity=".45"/><circle r="2.2" fill="#fffbe6"/><circle id="enTF" r="7" fill="#ffd27a" opacity="0"/>`);
+  o+=`<g transform="translate(${ENT}) rotate(-86)"><rect x="-6" y="-3.2" width="12" height="6.4" rx="1" fill="#7d8fa3"/></g>`;
+  o+=eyeFront(true,.78);
+  // écran relié au câble
+  o+=`<rect x="450" y="52" width="210" height="152" rx="10" fill="#1c2638" stroke="#3a4a63" stroke-width="2"/>`;
+  o+=`<rect x="461" y="63" width="188" height="130" rx="3" fill="#000"/>`;
+  o+=`<path d="M545,204 L565,204 L570,224 L540,224 Z M520,224 H590 V230 H520 Z" fill="#2a3850"/>`;
+  o+=`<circle cx="474" cy="204" r="5" fill="#2a3850"/>`;
+  // image de la caméra : bande panoramique d'avant en arrière
+  let p=`<rect x="-80" y="-20" width="740" height="164" fill="#2a0f0a"/>`;
+  p+=`<path d="M-80,-20 L-12,-20 Q22,62 -12,144 L-80,144 Z" fill="#cfe3f2" fill-opacity=".35"/>`;
+  for(let i=0;i<9;i++){const y=4+i*14.5,x0=-12+17*(1-((y-62)/82)**2);p+=`<path d="M${f1(x0)},${y} L26,${f1(y+3)}" stroke="#e6f2ff" stroke-opacity=".5" stroke-width="1"/>`}
+  p+=`<rect x="140" y="-20" width="170" height="164" fill="#5b2618"/>`;
+  for(let y=-6;y<140;y+=11)p+=`<path d="M150,${y} H300" stroke="#7a3a26" stroke-opacity=".5" stroke-width=".8"/>`;
+  for(let i=0;i<8;i++){const y=-4+i*17.5,l=96+(i*37)%30;p+=`<rect x="22" y="${f1(y)}" width="${l}" height="12" rx="6" fill="url(#enCP)"/><path d="M30,${f1(y+3.5)} H${16+l}" stroke="#e09272" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>`}
+  let d="M660,-20 L300,-20";for(let y=-20;y<144;y+=18)d+=` L300,${y} L283,${y+9}`;d+=" L300,144 L660,144 Z";
+  p+=`<path d="${d}" fill="url(#enRt)"/>`;
+  p+=`<rect x="255" y="-20" width="180" height="164" fill="url(#enVB)"/>`;
+  p+=`<path d="M660,14 C580,26 540,6 500,-4 M660,118 C590,104 548,128 504,136" fill="none" stroke="#8e2020" stroke-width="3" stroke-opacity=".75"/>`;
+  p+=`<path d="M452,40 C478,27 508,40 508,60 C508,80 478,93 452,80 C462,74 467,67 467,60 C467,53 462,46 452,40 Z" fill="#5c1612"/>`;
+  p+=`<path d="M452,45 C470,41 491,49 493,60 C491,71 470,79 452,75 C445,69 445,51 452,45 Z" fill="#e8b49b" stroke="#f6d3c0" stroke-width="1"/>`;
+  for(let i=0;i<12;i++){const a=i*30*DG;p+=`<g id="enS${i}" opacity="0" transform="translate(${f1(476+46*Math.cos(a))} ${f1(60+37*Math.sin(a))})"><circle r="8" fill="#c9a88a" fill-opacity=".35"/><circle r="5" fill="#f4ecd8"/></g>`}
+  o+=`<g clip-path="url(#enClip)"><g id="enScr" opacity="0"><g id="enPan" transform="translate(${MX-70} ${MY-62})">${p}</g><circle id="enSF" cx="${MX}" cy="${MY}" r="${MR}" fill="#fff6dc" opacity="0"/></g></g>`;
+  o+=`<circle cx="${MX}" cy="${MY}" r="${MR}" fill="url(#enVg)"/>`;
+  // légendes
+  o+=T(MX,38,"Vue de la caméra");
+  o+=`<text id="enC1" class="lbl" x="${MX}" y="${f1(252+FS*.4)}" text-anchor="middle" style="fill:var(--gold)"></text><text id="enC2" class="lbl" x="${MX}" y="${f1(252+FS*1.55)}" text-anchor="middle" style="fill:var(--gold)"></text>`;
+  o+=T(8,44,"Corps ciliaire","start")+L(60,50,128,119);
+  o+=T(150,20,"Base du vitré")+L(150,26,150,84);
+  o+=T(300,20,"Déchirure","start")+L(304,26,180,60);
+  o+=T(8,172,"Iris","start")+L(8+FS*1.6,168,108,140);
+  o+=T(8,214,"Cristallin","start")+L(8+FS*4.6,210,126,205);
+  o+=T(8,300,"Cornée opaque","start","warn")+L(42,288,74,236);
+  o+=T(8,300+FS*1.15,"(traumatisme)","start","warn");
+  o+=T(168,350,"Endoscope : caméra,","start")+T(168,350+FS*1.15,"lumière et laser","start")+L(166,345,138,330);
+  return {W:670,svg:o,run:enRun};
+}
+function enRun(svg){
+  const q=id=>svg.querySelector("#"+id);
+  const P=q("enP"),PS=q("enPS"),cab=q("enCab"),cone=q("enCone"),scr=q("enScr"),pan=q("enPan"),sf=q("enSF"),tf=q("enTF"),el=q("enEL"),c1=q("enC1"),c2=q("enC2");
+  const sp=[...Array(12)].map((_,i)=>q("enS"+i));
+  const cap=(a,b)=>{if(c1.textContent!==a)c1.textContent=a;if(c2.textContent!==b)c2.textContent=b};
+  const draw=t=>{
+    const out=1-sg(t,16.4,17),ins=sg(t,.6,2.6)-sg(t,14.8,16.4),pv=sg(t,4,8);
+    const a=-92+12*pv,dd=-12+ins*(169+8*pv),u=[Math.cos(a*DG),Math.sin(a*DG)];
+    P.setAttribute("transform",`translate(${ENT}) rotate(${f1(a)})`);P.setAttribute("opacity",f1(sg(t,0,.6)*out));
+    PS.setAttribute("transform",`translate(${f1(dd)} 0)`);
+    const R=[ENT[0]+(dd-240)*u[0],ENT[1]+(dd-240)*u[1]],R1=[R[0]-45*u[0],R[1]-45*u[1]];
+    cab.setAttribute("d",`M${f1(R[0])},${f1(R[1])} C${f1(R1[0])},${f1(R1[1])} 240,398 360,388 S474,300 474,206`);
+    const v=sg(t,1.8,2.6)*(1-sg(t,14.6,15.2)),T0=[ENT[0]+dd*u[0],ENT[1]+dd*u[1]];
+    const w=[T0[0]-EC[0],T0[1]-EC[1]],b=w[0]*u[0]+w[1]*u[1],s=-b+Math.sqrt(Math.max(0,b*b-(w[0]*w[0]+w[1]*w[1]-134*134)));
+    const rp=k=>{const c=Math.cos(k*DG),n=Math.sin(k*DG);return f1(T0[0]+s*(u[0]*c-u[1]*n))+","+f1(T0[1]+s*(u[0]*n+u[1]*c))};
+    cone.setAttribute("points",`${f1(T0[0])},${f1(T0[1])} ${rp(-24)} ${rp(24)}`);cone.setAttribute("opacity",f1(v));
+    scr.setAttribute("opacity",f1(v));
+    const vc=70+406*pv;pan.setAttribute("transform",`translate(${f1(MX-vc)} ${MY-62})`);
+    let fl=0;sp.forEach((g,i)=>{const tl=9+i*.33;g.setAttribute("opacity",t>=tl?f1(out):"0");if(t>=tl&&t<tl+.14)fl=1-(t-tl)/.14});
+    sf.setAttribute("opacity",f1(.5*fl));tf.setAttribute("opacity",f1(fl));
+    el.setAttribute("opacity",f1(sg(t,10,10.4)*out));
+    if(t<2.4)cap("Entrée de la sonde","par la pars plana");
+    else if(t>14.6)cap("Retrait de la sonde","");
+    else if(vc<190)cap("Procès ciliaires","(derrière l'iris)");
+    else if(vc<285)cap("Pars plana","");
+    else if(vc<390)cap("Ora serrata","et base du vitré");
+    else if(t<9)cap("Déchirure de la rétine","");
+    else if(t<13.2)cap("Laser autour","de la déchirure");
+    else cap("Déchirure cernée","par le laser");
+  };
+  return loop(draw,17,13.6);
+}
+function loop(draw,cy,still){
+  if(RM){draw(still);return null}
+  let raf=0;const f=n=>{draw(((n-ANIM0)/1000)%cy);raf=requestAnimationFrame(f)};
+  draw(((performance.now()-ANIM0)/1000)%cy);raf=requestAnimationFrame(f);
+  return()=>cancelAnimationFrame(raf);
+}
+
+/* Vitrectomie : retrait du vitré, échange liquide–gaz, laser, bulle de gaz */
+const VTY=[49,240];
+function dVitrecto(){
+  let o=eyeBack();
+  o+=`<defs><clipPath id="vtClip"><path d="${VCAV}"/></clipPath>
+  <linearGradient id="vtG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef7ff" stop-opacity=".62"/><stop offset="1" stop-color="#d6ebff" stop-opacity=".38"/></linearGradient>
+  <marker id="vtA" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fff"/></marker></defs>`;
+  // rétine supérieure : décollée (avant) puis recollée (après l'échange liquide–gaz)
+  const rr=a=>139.5-34*Math.sin(Math.PI*(a-ORA)/(300-ORA));
+  const det=(a1,a2)=>{const P=[];for(let a=a1;a<=a2+1e-6;a+=(a2-a1)/16)P.push(EP(a,rr(a)));return pts(P)};
+  const wall=[];for(let a=300;a>=ORA-1e-6;a-=3.1)wall.push(EP(a,141.5));
+  o+=`<g id="vtDet"><polygon points="${det(ORA,300)} ${pts(wall)}" fill="rgba(232,212,140,.4)"/>
+    <polyline points="${det(ORA,TEAR[0])}" fill="none" stroke="#e98a6e" stroke-width="4"/><polyline points="${det(TEAR[1],300)}" fill="none" stroke="#e98a6e" stroke-width="4"/>
+    <path d="M${EPT(TEAR[0],rr(TEAR[0]))} Q${EPT(244.5,rr(243)-10)} ${EPT(249,rr(243)-17)}" fill="none" stroke="#e98a6e" stroke-width="3.5" stroke-linecap="round"/></g>`;
+  o+=`<g id="vtAtt" opacity="0"><path d="${EA(139.5,ORA,TEAR[0])} ${EA(139.5,TEAR[1],300)}" fill="none" stroke="#e98a6e" stroke-width="4"/>
+    <path d="M${EPT(243,139.5)} Q${EPT(244.6,135)} ${EPT(247,133.5)}" fill="none" stroke="#e98a6e" stroke-width="3.5" stroke-linecap="round"/></g>`;
+  [240.4,250.6].forEach((a,i)=>{const p=EP(a,139.5);o+=`<g id="vtL${i}" opacity="0"><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="7" fill="#fff3c4" fill-opacity=".35"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="3" fill="#f6efe0"/></g>`});
+  // gel vitréen (disparaît sous le vitréotome), dont une bride qui tire sur le lambeau
+  const gel=[`M${EPT(249,rr(243)-17)} Q210,118 205,170`,"M160,110 C230,120 300,140 340,120","M162,150 C230,170 290,200 360,180","M165,215 C240,215 300,250 355,250","M160,255 C220,280 280,300 330,282","M170,180 C240,160 300,120 330,90"];
+  gel.forEach((d,i)=>o+=`<path id="vtV${i}" d="${d}" fill="none" stroke="#dcebfa" stroke-opacity=".38" stroke-width="${i?1.3:1.6}"/>`);
+  // bulle de gaz, limitée à la cavité vitréenne
+  o+=`<g clip-path="url(#vtClip)"><rect id="vtGas" x="90" y="${VTY[0]}" width="300" height="0" fill="url(#vtG)"/><path id="vtLv" d="M90,49 H390" stroke="#fff" stroke-opacity=".8" stroke-width="2" opacity="0"/></g>`;
+  o+=`<g id="vtPu" opacity="0">${[241,246,251].map(a=>`<path d="M${EPT(a,104)} L${EPT(a,128)}" stroke="#fff" stroke-width="2" marker-end="url(#vtA)"/>`).join("")}</g>`;
+  // instruments : infusion, fibre lumineuse, vitréotome
+  const inf=EP(138,150);
+  o+=`<g id="vtInf"><path id="vtTb" d="M${f1(inf[0])},${f1(inf[1])} C100,312 60,330 12,334" fill="none" stroke="#8cc4ef" stroke-width="4" stroke-linecap="round"/>`;
+  o+=`<g transform="translate(${f1(inf[0])} ${f1(inf[1])}) rotate(-38)"><rect x="-6" y="-3.2" width="16" height="6.4" rx="1" fill="#7d8fa3"/></g>`;
+  o+=T(8,360,"Infusion","start")+`<text id="vtIn" class="lbl" x="8" y="${f1(360+FS*1.15)}"></text></g>`;
+  o+=probe("vtF",`<polygon points="0,0 95,-34 95,34" fill="#fff3c4" fill-opacity=".12"/><circle r="5" fill="#fff3c4" fill-opacity=".5"/><circle r="2" fill="#fffbe6"/>`,50,150);
+  o+=probe("vtC",`<rect x="-9" y="-1.7" width="4" height="1.6" fill="#2b4f7a"/><circle id="vtCk" cx="-7" cy="-2.5" r="4" fill="none" stroke="#bfe3ff" stroke-width="1.2" opacity="0"/>`,50,150);
+  [EP(128,150),EP(228,150)].forEach((p,i)=>o+=`<g class="vtPort" transform="translate(${f1(p[0])} ${f1(p[1])}) rotate(${i?48:-50})"><rect x="-6" y="-3.2" width="12" height="6.4" rx="1" fill="#7d8fa3"/></g>`);
+  o+=eyeFront(false,1);
+  // légendes
+  o+=`<g class="vtPort">${T(8,22,"Vitréotome","start")+L(8+FS*5.2,18,92,26)}</g>`;
+  o+=T(300,20,"Déchirure","start")+L(304,26,180,60);
+  o+=`<g id="vtLd">${T(250,108,"Rétine décollée","start","warn")}</g><g id="vtLg" opacity="0">${T(255,150,"Bulle de gaz")}</g>`;
+  o+=`<g class="vtPort">${T(150,385,"Fibre lumineuse","start")+L(150+FS*3,372,118,358)}</g>`;
+  const steps=[["Retrait du vitré",""],["Échange liquide–gaz :","la rétine se recolle"],["Laser autour","de la déchirure"],["La bulle de gaz","tamponne la déchirure"]];
+  steps.forEach(([a,b],i)=>{const y=70+i*82;o+=`<g id="vtS${i}" opacity=".35"><circle cx="446" cy="${y-FS*.35}" r="${f1(FS*.8)}" fill="#e3a94a"/><text class="lbl dark" x="446" y="${y}" text-anchor="middle">${i+1}</text>${T(466,y,a,"start")}${b?T(466,y+FS*1.2,b,"start"):""}</g>`});
+  return {W:680,svg:o,run:vtRun};
+}
+function vtRun(svg){
+  const q=id=>svg.querySelector("#"+id);
+  const F=q("vtF"),FS_=q("vtFS"),C=q("vtC"),CS=q("vtCS"),ck=q("vtCk"),gas=q("vtGas"),lv=q("vtLv"),dt=q("vtDet"),at=q("vtAtt"),pu=q("vtPu"),tb=q("vtTb"),inl=q("vtIn"),ld=q("vtLd"),lg=q("vtLg");
+  const gel=[...Array(6)].map((_,i)=>q("vtV"+i)),las=[q("vtL0"),q("vtL1")],st=[...Array(4)].map((_,i)=>q("vtS"+i));
+  const pF=EP(128,150),pC=EP(228,150),inf=q("vtInf"),ports=[...svg.querySelectorAll(".vtPort")];
+  const draw=t=>{
+    const back=sg(t,17.6,18.4),keep=1-back,gone=Math.max(1-sg(t,12.9,13.6),back);
+    inf.setAttribute("opacity",f1(gone));ports.forEach(g=>g.setAttribute("opacity",f1(gone)));
+    const iC=sg(t,1,2.4)-sg(t,12,13.3),iF=sg(t,1.2,2.6)-sg(t,12.2,13.5),wg=sg(t,2.6,3)*(1-sg(t,6.6,7)),ph=t-2.6;
+    C.setAttribute("transform",`translate(${f1(pC[0])} ${f1(pC[1])}) rotate(${f1(48+12*Math.sin(ph*1.5)*wg)})`);C.setAttribute("opacity",f1(sg(t,.4,1)*(1-sg(t,12.6,13.3))));
+    CS.setAttribute("transform",`translate(${f1(-8+iC*(118+24*Math.sin(ph*1.1)*wg))} 0)`);
+    ck.setAttribute("opacity",f1(wg*(.5+.5*Math.sin(t*40))));
+    F.setAttribute("transform",`translate(${f1(pF[0])} ${f1(pF[1])}) rotate(-50)`);F.setAttribute("opacity",f1(sg(t,.4,1)*(1-sg(t,12.8,13.5))));
+    FS_.setAttribute("transform",`translate(${f1(-8+iF*112)} 0)`);
+    gel.forEach((g,i)=>g.setAttribute("opacity",f1(Math.max(1-sg(t,2.9+i*.7,3.5+i*.7),back))));
+    const y=VTY[0]+(VTY[1]-VTY[0])*sg(t,7.4,10)*keep;
+    gas.setAttribute("height",f1(y-VTY[0]));lv.setAttribute("d",`M90,${f1(y)} H390`);lv.setAttribute("opacity",f1(sg(t,7.4,7.8)*keep));
+    const ra=sg(t,7.9,9.6)*keep;dt.setAttribute("opacity",f1(1-ra));at.setAttribute("opacity",f1(ra));ld.setAttribute("opacity",f1(1-ra));
+    lg.setAttribute("opacity",f1(sg(t,9.6,10.3)*keep));
+    tb.setAttribute("stroke",t>7.4&&t<17.6?"#e6eef8":"#8cc4ef");inl.textContent=t>7.4&&t<17.6?"(gaz)":"(liquide)";
+    las.forEach((g,i)=>g.setAttribute("opacity",f1(sg(t,10.6+i*.5,10.75+i*.5)*keep)));
+    pu.setAttribute("opacity",f1(sg(t,13.4,14)*keep*(.75+.25*Math.sin(t*4))));
+    const k=t<2.4?-1:t<7.4?0:t<10.3?1:t<12?2:t<17.6?3:-1;
+    st.forEach((g,i)=>g.setAttribute("opacity",i===k?"1":".35"));
+  };
+  return loop(draw,18.5,15);
+}
+
 const Z=[
  {id:"segment-anterieur",name:"Segment antérieur",tag:"Cornée, iris, cristallin, angle, chirurgie du glaucome",vb:[117,190,406,260],hit:`<ellipse cx="322" cy="320" rx="64" ry="120"/>`,mk:[318,320],draw:dAnt,
   intro:"La partie avant de l'œil. La cornée, transparente, laisse entrer la lumière ; l'iris règle son passage par la pupille ; le cristallin fait la mise au point. L'humeur aqueuse, produite par le corps ciliaire, traverse la pupille et s'évacue par l'angle iridocornéen.",
@@ -627,12 +832,14 @@ const Z=[
       ["valve","Chirurgie filtrante : valve de drainage","Un tube en silicone, placé dans la chambre antérieure, conduit l'humeur aqueuse vers une plaque fixée sur la sclère, loin en arrière du limbe. La valve limite le débit pour éviter une pression trop basse. Une capsule fibreuse se forme autour de la plaque et résorbe l'humeur aqueuse ; le tube est recouvert d'une greffe de protection. On la réserve surtout aux glaucomes difficiles ou après échec d'une autre chirurgie."],
       ["elios","Chirurgie micro-invasive : laser ELIOS","Le laser ELIOS (Bausch + Lomb) rouvre la voie naturelle d'évacuation de l'humeur aqueuse sans laisser d'implant. Une fine fibre optique, introduite par une petite incision de la cornée, est appliquée contre le trabéculum ; un laser excimer froid (ultraviolet de 308 nm) y perce une dizaine de micro-canaux vers le canal de Schlemm (un seul est montré ici). Pas de bulle de filtration, conjonctive préservée. Il s'adresse surtout au glaucome à angle ouvert débutant à modéré, souvent au cours d'une chirurgie de la cataracte."],
       ["istent","Chirurgie micro-invasive : iStent","L'iStent est un micro-implant en titane, le plus petit implant utilisé en chirurgie oculaire. Glissé par l'intérieur de l'œil à travers le trabéculum, il garde la collerette dans la chambre antérieure et loge sa tête dans le canal de Schlemm : l'humeur aqueuse retrouve sa voie naturelle d'évacuation, sans bulle de filtration et sans toucher la conjonctive. Il est le plus souvent posé au cours d'une chirurgie de la cataracte, dans le glaucome à angle ouvert débutant à modéré."]]},
- {id:"base-du-vitre",name:"Base du vitré et périphérie",tag:"Ora serrata, déchirure, décollement",vb:[265,100,250,160],hit:`<circle cx="392" cy="182" r="38"/><circle cx="392" cy="458" r="38"/>`,mk:[398,188],draw:dBase,
+ {id:"base-du-vitre",name:"Base du vitré et périphérie",tag:"Déchirure, décollement, endoscopie, vitrectomie",vb:[265,100,250,160],hit:`<circle cx="392" cy="182" r="38"/><circle cx="392" cy="458" r="38"/>`,mk:[398,188],draw:dBase,
   intro:"Le vitré est solidement ancré à la périphérie de la rétine, de part et d'autre de l'ora serrata : c'est la base du vitré. C'est à sa limite que naissent la plupart des déchirures de la rétine.",
   st:[["base-du-vitre","Normal","Le gel vitréen est attaché à la base, sans tension sur la rétine."],
       ["dechirure","Déchirure","En se décollant, le vitré peut tirer sur la rétine et la déchirer (déchirure « en fer à cheval »). Signes d'alerte : éclairs, nouvelles mouches volantes. Traitée à temps par laser, elle n'évolue pas vers le décollement."],
       ["decollement-retine","Décollement de rétine","Le liquide passe par la déchirure et soulève la rétine : une ombre ou un voile envahit le champ visuel. C'est une urgence chirurgicale (indentation ou vitrectomie)."],
-      ["indentation","Traitement par indentation","Un élément en silicone, suturé sur la sclère, rapproche la paroi de la déchirure, fermée par cryothérapie. Intervention menée par l'extérieur de l'œil, sans vitrectomie, adaptée à de nombreux décollements de rétine."]]},
+      ["indentation","Traitement par indentation","Un élément en silicone, suturé sur la sclère, rapproche la paroi de la déchirure, fermée par cryothérapie. Intervention menée par l'extérieur de l'œil, sans vitrectomie, adaptée à de nombreux décollements de rétine."],
+      ["endoscopie","Traitement par endoscopie","L'endoscope endoculaire est une sonde de moins d'un millimètre qui réunit une caméra, une lumière et un laser. Introduite par une micro-incision de la pars plana, elle filme l'intérieur de l'œil sur un écran, sans passer par la cornée ni par la pupille. Elle va voir là où le microscope ne voit pas : derrière l'iris, le corps ciliaire, la base du vitré et l'extrême périphérie de la rétine, où l'on peut traiter une déchirure au laser. Elle permet aussi d'opérer la rétine et le vitré quand l'avant de l'œil est opaque : traumatisme, cornée très trouble, sang dans la chambre antérieure."],
+      ["vitrectomie","Traitement par vitrectomie","Par trois micro-incisions de la pars plana, le chirurgien retire le vitré qui tire sur la déchirure. L'œil est ensuite rempli d'air ou de gaz : la rétine se recolle, et la déchirure est cernée au laser. Après l'opération, la bulle de gaz monte et plaque la déchirure de l'intérieur le temps que la cicatrice du laser se forme : c'est la raison du positionnement de la tête, souvent quelques jours. Le gaz se résorbe seul en une à huit semaines selon le gaz utilisé ; d'ici là, la vision est floue et l'avion comme la haute montagne sont interdits."]]},
  {id:"vitre",name:"Vitré",tag:"Gel, décollement postérieur, hémorragie",vb:[260,141,560,358],hit:`<circle cx="548" cy="320" r="112"/>`,mk:[548,320],draw:dVit,
   intro:"Gel transparent qui remplit la plus grande partie de l'œil. On distingue le vitré antérieur, derrière le cristallin, et le vitré postérieur, limité par la hyaloïde postérieure au contact de la rétine.",
   st:[["vitre","Normal","Chez le sujet jeune, le gel est homogène et adhère à toute la surface de la rétine."],
@@ -670,12 +877,16 @@ function animVB(to,dur,cb){
     if(p<1)requestAnimationFrame(step);else cb&&cb()};
   requestAnimationFrame(step);
 }
+let stopAnim=null,animFresh=false;
 function drawDetail(){
+  if(stopAnim){stopAnim();stopAnim=null}
+  if(animFresh){ANIM0=performance.now();animFresh=false}
   const z=Z.find(q=>q.id===cur);
   const probe=z.draw(state.id);const sc=Math.min(stage.clientWidth/probe.W,stage.clientHeight/400);
   FS=Math.min(19,Math.max(13,11.5/sc));
   const r=z.draw(state.id);
   det.innerHTML=`<svg class="swap" viewBox="0 0 ${r.W} 400" style="--fs:${f1(FS)}px" role="img" aria-label="${z.name} : ${state.name}">${r.svg}</svg>`;
+  if(r.run)stopAnim=r.run(det.firstElementChild);
 }
 function setHash(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
 function home(){
@@ -691,14 +902,14 @@ function renderPanel(){
 function open(zid,sid){
   const z=Z.find(q=>q.id===zid);if(!z||busy)return;
   const s=z.st.find(q=>q[0]===sid)||z.st[0];state={id:s[0],name:s[1],text:s[2]};
-  setHash(state.id);
+  setHash(state.id);animFresh=true;
   if(cur===zid&&stage.classList.contains("zoomed")){drawDetail();renderPanel();return}
   if(stage.classList.contains("zoomed")){cur=zid;vb=z.vb.slice();main.setAttribute("viewBox",vb.join(" "));drawDetail();renderPanel();return}
   cur=zid;renderPanel();busy=true;
   animVB(z.vb,750,()=>{drawDetail();stage.classList.add("zoomed");busy=false});
 }
 function back(){
-  if(busy)return;cur=null;setHash("");home();
+  if(busy)return;cur=null;setHash("");home();if(stopAnim){stopAnim();stopAnim=null}
   if(!stage.classList.contains("zoomed")){animVB(FULL,0);return}
   stage.classList.remove("zoomed");busy=true;
   setTimeout(()=>animVB(FULL,700,()=>{busy=false}),RM?0:300);
