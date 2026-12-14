@@ -781,13 +781,12 @@ function dVitrecto(){
   o+=`<g transform="translate(${f1(inf[0])} ${f1(inf[1])}) rotate(-38)"><rect x="-6" y="-3.2" width="16" height="6.4" rx="1" fill="#7d8fa3"/></g>`;
   o+=T(8,360,"Infusion","start")+`<text id="vtIn" class="lbl" x="8" y="${f1(360+FS*1.15)}"></text></g>`;
   // éclairage par la lampe à fente du microscope : la fente traverse cornée, pupille et cristallin, se réfléchit sur la rétine et revient au microscope
-  const SL=[46,224],PU=[112,193],du=[PU[0]-SL[0],PU[1]-SL[1]],dn=Math.hypot(...du),uu=[du[0]/dn,du[1]/dn];
-  const wv=[PU[0]-EC[0],PU[1]-EC[1]],bb=wv[0]*uu[0]+wv[1]*uu[1],ss=-bb+Math.sqrt(bb*bb-(wv[0]**2+wv[1]**2-137*137)),RH=[PU[0]+ss*uu[0],PU[1]+ss*uu[1]];
-  const nx=-uu[1]*3,ny=uu[0]*3;
-  o+=`<g class="vtPort"><polygon points="${f1(SL[0]+nx)},${f1(SL[1]+ny)} ${f1(RH[0]+nx*2)},${f1(RH[1]+ny*2)} ${f1(RH[0]-nx*2)},${f1(RH[1]-ny*2)} ${f1(SL[0]-nx)},${f1(SL[1]-ny)}" fill="#fff3c4" fill-opacity=".28"/>
-    <path class="flow" d="M${f1(SL[0])},${f1(SL[1])} L${f1(RH[0])},${f1(RH[1])}" stroke="#ffe08a" stroke-width="1.6" fill="none"/>
-    <ellipse cx="${f1(RH[0])}" cy="${f1(RH[1])}" rx="5" ry="9" fill="#fff6c8" fill-opacity=".7" transform="rotate(${f1(Math.atan2(RH[1]-EC[1],RH[0]-EC[0])/DG)} ${f1(RH[0])} ${f1(RH[1])})"/>
-    <path class="flow" d="M${f1(RH[0])},${f1(RH[1])} L112,176 L46,172 M${f1(RH[0])},${f1(RH[1])} L112,186 L46,186" stroke="#bfe3ff" stroke-width="1.4" stroke-opacity=".85" fill="none" marker-end="url(#vtA)"/>
+  const SL=[47,224],K=[47+38*Math.cos(30*DG),224-38*Math.sin(30*DG)],RH=EP(0,137);
+  const bm=`M${f1(SL[0])},${f1(SL[1])} L${f1(K[0])},${f1(K[1])} L${f1(RH[0])},${f1(RH[1])}`;
+  o+=`<g class="vtPort"><path d="${bm}" stroke="#fff3c4" stroke-opacity=".3" stroke-width="7" fill="none" stroke-linejoin="round"/>
+    <path class="flow" d="${bm}" stroke="#ffe08a" stroke-width="1.6" fill="none"/>
+    <ellipse cx="${f1(RH[0])}" cy="${f1(RH[1])}" rx="4" ry="9" fill="#fff6c8" fill-opacity=".8"/>
+    <path class="flow" d="M${f1(RH[0])},${f1(RH[1])} L46,176" stroke="#bfe3ff" stroke-width="1.6" stroke-opacity=".9" fill="none" marker-end="url(#vtA)"/>
     <rect x="-12" y="126" width="54" height="86" rx="8" fill="#5d6b7d" stroke="#a9b6c6"/><rect x="36" y="150" width="8" height="54" rx="3" fill="#9cc3e6"/>
     <path d="M6,212 H40 L50,218 V232 H6 Z" fill="#46566c" stroke="#a9b6c6"/><rect x="44" y="220" width="5" height="8" rx="1" fill="#ffe08a"/></g>`;
   o+=probe("vtC",`<rect x="-9" y="-1.7" width="4" height="1.6" fill="#2b4f7a"/>`,50,150);
@@ -797,7 +796,7 @@ function dVitrecto(){
   o+=`<g class="vtPort">${T(8,22,"Vitréotome","start")+L(8+FS*5.2,18,92,26)}</g>`;
   o+=T(300,20,"Déchirure","start")+L(304,26,180,60);
   o+=`<g id="vtLd">${T(222,112,"Rétine décollée","start","warn")}</g><g id="vtLg" opacity="0">${T(300,192,"Bulle de gaz")}</g>`;
-  o+=`<g class="vtPort">${T(8,116,"Microscope","start")+T(8,254,"Lampe à fente","start")}</g>`;
+  o+=`<g class="vtPort">${T(8,116,"Microscope","start")+T(8,254,"Lampe à fente","start")+T(8,254+FS*1.15,"(à 30°)","start")}</g>`;
   const steps=[["Retrait du vitré",""],["Échange liquide–gaz :","la rétine se recolle"],["Laser autour","de la déchirure"],["La bulle de gaz","tamponne la déchirure"]];
   steps.forEach(([a,b],i)=>{const y=70+i*82;o+=`<g id="vtS${i}" opacity=".35"><circle cx="446" cy="${y-FS*.35}" r="${f1(FS*.8)}" fill="#e3a94a"/><text class="lbl dark" x="446" y="${y}" text-anchor="middle">${i+1}</text>${T(466,y,a,"start")}${b?T(466,y+FS*1.2,b,"start"):""}</g>`});
   return {W:680,svg:o,run:vtRun};
