@@ -768,7 +768,10 @@ function dVitrecto(){
     <path d="M${EPT(TEAR[0],rr(TEAR[0]))} Q${EPT(244.5,rr(243)-10)} ${EPT(249,rr(243)-17)}" fill="none" stroke="#e98a6e" stroke-width="3.5" stroke-linecap="round"/></g>`;
   o+=`<g id="vtAtt" opacity="0"><path d="${EA(139.5,ORA,TEAR[0])} ${EA(139.5,TEAR[1],300)}" fill="none" stroke="#e98a6e" stroke-width="4"/>
     <path d="M${EPT(243,139.5)} Q${EPT(244.6,135)} ${EPT(247,133.5)}" fill="none" stroke="#e98a6e" stroke-width="3.5" stroke-linecap="round"/></g>`;
-  [240.4,250.6].forEach((a,i)=>{const p=EP(a,139.5);o+=`<g id="vtL${i}" opacity="0"><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="7" fill="#fff3c4" fill-opacity=".35"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="3" fill="#f6efe0"/></g>`});
+  [240.6,245.5,250.4].forEach((a,i)=>{const p=EP(a,141.5);o+=`<circle id="vtL${i}" opacity="0" cx="${f1(p[0])}" cy="${f1(p[1])}" r="4.5" fill="#3a1d24" stroke="#d9733f" stroke-width="1.5"/>`});
+  {const w=EP(245.5,152);o+=`<defs><radialGradient id="vtIce"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".6" stop-color="#d8f0ff" stop-opacity=".75"/><stop offset="1" stop-color="#bfe3ff" stop-opacity="0"/></radialGradient></defs>
+  <circle id="vtIc" cx="${f1(EP(245.5,145)[0])}" cy="${f1(EP(245.5,145)[1])}" r="0" fill="url(#vtIce)"/>
+  <g id="vtCr" opacity="0" transform="translate(${f1(w[0])} ${f1(w[1])}) rotate(245.5)"><g id="vtCrS"><rect x="2" y="-3.5" width="62" height="7" rx="3.5" fill="#c9d6e3" stroke="#7d8fa3"/><rect x="64" y="-6" width="40" height="12" rx="3" fill="#5d6b7d" stroke="#a9b6c6"/></g></g>`;}
   // gel vitréen (disparaît sous le vitréotome), dont une bride qui tire sur le lambeau
   const gel=[`M${EPT(249,rr(243)-17)} Q210,118 205,170`,"M160,110 C230,120 300,140 340,120","M162,150 C230,170 290,200 360,180","M165,215 C240,215 300,250 355,250","M160,255 C220,280 280,300 330,282","M170,180 C240,160 300,120 330,90"];
   gel.forEach((d,i)=>o+=`<path id="vtV${i}" d="${d}" fill="none" stroke="#dcebfa" stroke-opacity=".38" stroke-width="${i?1.3:1.6}"/>`);
@@ -797,14 +800,14 @@ function dVitrecto(){
   o+=T(300,20,"Déchirure","start")+L(304,26,180,60);
   o+=`<g id="vtLd">${T(222,112,"Rétine décollée","start","warn")}</g><g id="vtLg" opacity="0">${T(300,192,"Bulle de gaz")}</g>`;
   o+=`<g class="vtPort">${T(8,116,"Microscope","start")+T(8,254,"Lampe à fente","start")+T(8,254+FS*1.15,"(à 30°)","start")}</g>`;
-  const steps=[["Retrait du vitré",""],["Échange liquide–gaz :","la rétine se recolle"],["Laser autour","de la déchirure"],["La bulle de gaz","tamponne la déchirure"]];
+  const steps=[["Retrait du vitré",""],["Échange liquide–gaz :","la rétine se recolle"],["Cryothérapie","de la déchirure"],["La bulle de gaz","tamponne la déchirure"]];
   steps.forEach(([a,b],i)=>{const y=70+i*82;o+=`<g id="vtS${i}" opacity=".35"><circle cx="446" cy="${y-FS*.35}" r="${f1(FS*.8)}" fill="#e3a94a"/><text class="lbl dark" x="446" y="${y}" text-anchor="middle">${i+1}</text>${T(466,y,a,"start")}${b?T(466,y+FS*1.2,b,"start"):""}</g>`});
   return {W:680,svg:o,run:vtRun};
 }
 function vtRun(svg){
   const q=id=>svg.querySelector("#"+id);
   const C=q("vtC"),CS=q("vtCS"),gas=q("vtGas"),lv=q("vtLv"),dt=q("vtDet"),at=q("vtAtt"),pu=q("vtPu"),tb=q("vtTb"),inl=q("vtIn"),ld=q("vtLd"),lg=q("vtLg");
-  const gel=[...Array(6)].map((_,i)=>q("vtV"+i)),las=[q("vtL0"),q("vtL1")],st=[...Array(4)].map((_,i)=>q("vtS"+i));
+  const gel=[...Array(6)].map((_,i)=>q("vtV"+i)),las=[0,1,2].map(i=>q("vtL"+i)),ic=q("vtIc"),cr=q("vtCr"),crS=q("vtCrS"),st=[...Array(4)].map((_,i)=>q("vtS"+i));
   const pC=EP(228,150),inf=q("vtInf"),ports=[...svg.querySelectorAll(".vtPort")];
   const draw=t=>{
     const back=sg(t,17.6,18.4),keep=1-back,gone=Math.max(1-sg(t,12.9,13.6),back);
@@ -818,7 +821,9 @@ function vtRun(svg){
     const ra=sg(t,7.9,9.6)*keep;dt.setAttribute("opacity",f1(1-ra));at.setAttribute("opacity",f1(ra));ld.setAttribute("opacity",f1(1-ra));
     lg.setAttribute("opacity",f1(sg(t,9.6,10.3)*keep));
     inl.textContent=t>7.4&&t<17.6?"(gaz)":"(liquide)";
-    las.forEach((g,i)=>g.setAttribute("opacity",f1(sg(t,10.6+i*.5,10.75+i*.5)*keep)));
+    const ci=sg(t,10.3,10.8)-sg(t,11.9,12.4);cr.setAttribute("opacity",f1(Math.min(1,ci*2)));crS.setAttribute("transform",`translate(${f1(40*(1-ci))} 0)`);
+    const ice=sg(t,10.8,11.3)*(1-sg(t,11.6,12.2));ic.setAttribute("r",f1(16*ice));
+    las.forEach(g=>g.setAttribute("opacity",f1(sg(t,11.5,12.1)*keep)));
     pu.setAttribute("opacity",f1(sg(t,13.4,14)*keep*(.75+.25*Math.sin(t*4))));
     const k=t<2.4?-1:t<7.4?0:t<10.3?1:t<12?2:t<17.6?3:-1;
     st.forEach((g,i)=>g.setAttribute("opacity",i===k?"1":".35"));
@@ -844,7 +849,7 @@ const Z=[
       ["decollement-retine","Décollement de rétine","Le liquide passe par la déchirure et soulève la rétine : une ombre ou un voile envahit le champ visuel. C'est une urgence chirurgicale (indentation ou vitrectomie)."],
       ["indentation","Traitement par indentation","Un élément en silicone, suturé sur la sclère, rapproche la paroi de la déchirure, fermée par cryothérapie. Intervention menée par l'extérieur de l'œil, sans vitrectomie, adaptée à de nombreux décollements de rétine."],
       ["endoscopie","Traitement par endoscopie","L'endoscope endoculaire est une sonde de moins d'un millimètre qui réunit une caméra, une lumière et un laser. Introduite par une micro-incision de la pars plana, elle filme l'intérieur de l'œil sur un écran, sans passer par la cornée ni par la pupille. Elle va voir là où le microscope ne voit pas : derrière l'iris, le corps ciliaire, la base du vitré et l'extrême périphérie de la rétine, où l'on peut traiter une déchirure au laser. Elle permet aussi d'opérer la rétine et le vitré quand l'avant de l'œil est opaque : traumatisme, cornée très trouble, sang dans la chambre antérieure."],
-      ["vitrectomie","Traitement par vitrectomie","Par de micro-incisions de la pars plana, le chirurgien retire le vitré qui tire sur la déchirure. Signature de l'équipe du cabinet : l'œil est éclairé de l'extérieur par la lampe à fente du microscope, sans fibre d'éclairage dans l'œil. Sa lumière entre par la cornée, se réfléchit sur la rétine et revient vers le microscope. L'œil est ensuite rempli d'air ou de gaz : la rétine se recolle, et la déchirure est cernée au laser. Après l'opération, la bulle de gaz monte et plaque la déchirure de l'intérieur le temps que la cicatrice du laser se forme : c'est la raison du positionnement de la tête, souvent quelques jours. Le gaz se résorbe seul en une à huit semaines selon le gaz utilisé ; d'ici là, la vision est floue et l'avion comme la haute montagne sont interdits."]]},
+      ["vitrectomie","Traitement par vitrectomie","Par de micro-incisions de la pars plana, le chirurgien retire le vitré qui tire sur la déchirure. Signature de l'équipe du cabinet : l'œil est éclairé de l'extérieur par la lampe à fente du microscope, sans fibre d'éclairage dans l'œil. Sa lumière entre par la cornée, se réfléchit sur la rétine et revient vers le microscope. L'œil est ensuite rempli d'air ou de gaz : la rétine se recolle. Le plus souvent, la déchirure est traitée par cryothérapie : une sonde de froid, posée sur la sclère par l'extérieur, crée une cicatrice qui soude la rétine autour de la déchirure. Après l'opération, la bulle de gaz monte et plaque la déchirure de l'intérieur le temps que la cicatrice se forme : c'est la raison du positionnement de la tête, souvent quelques jours. Le gaz se résorbe seul en une à huit semaines selon le gaz utilisé ; d'ici là, la vision est floue et l'avion comme la haute montagne sont interdits."]]},
  {id:"vitre",name:"Vitré",tag:"Gel, décollement postérieur, hémorragie",vb:[260,141,560,358],hit:`<circle cx="548" cy="320" r="112"/>`,mk:[548,320],draw:dVit,
   intro:"Gel transparent qui remplit la plus grande partie de l'œil. On distingue le vitré antérieur, derrière le cristallin, et le vitré postérieur, limité par la hyaloïde postérieure au contact de la rétine.",
   st:[["vitre","Normal","Chez le sujet jeune, le gel est homogène et adhère à toute la surface de la rétine."],
